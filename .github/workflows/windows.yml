@@ -1,0 +1,44 @@
+name: Windows verification / Verifica Windows
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      IRIS_ISOLATED_BUILD: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.2.0'
+      - run: python .github/check.py
+      - run: npm.cmd audit --audit-level=moderate
+      - run: npm.cmd ci
+      - run: node node_modules/electron/install.js
+      - run: npm.cmd run build
+      - run: npm.cmd test
+      - run: node scripts/pack.cjs
+      - name: Verify package / Verifica pacchetto
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $dir = "release/IRIS Personale $v"
+          $exe = Get-Item -LiteralPath "$dir/IRIS 2.0 Personale.exe" -ErrorAction Stop
+          if ($exe.VersionInfo.FileVersion -ne "$v.0") { throw 'Version mismatch / Versione diversa' }
+          foreach ($file in 'main.cjs','preload.cjs','app.js') {
+            if ((Get-FileHash "dist/$file").Hash -ne (Get-FileHash "$dir/resources/app/dist/$file").Hash) {
+              throw "Hash mismatch / Hash diverso ($file)"
+            }
+          }

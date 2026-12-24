@@ -1,0 +1,28 @@
+name: Feature / Proposta
+description: Suggest an improvement / Proponi un miglioramento
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: English or Italian. No secrets, profiles or raw logs. For vulnerabilities
+      use SECURITY.md. / Italiano o inglese. Niente segreti, profili o log integrali.
+      Per vulnerabilità usa SECURITY.it.md.
+- type: textarea
+  id: field0
+  attributes:
+    label: What task is difficult? / Quale attività è difficile?
+  validations:
+    required: true
+- type: textarea
+  id: field1
+  attributes:
+    label: Proposed behavior / Comportamento proposto
+  validations:
+    required: true
+- type: textarea
+  id: field2
+  attributes:
+    label: Example and privacy impact / Esempio e impatto sulla privacy
+  validations:
+    required: true

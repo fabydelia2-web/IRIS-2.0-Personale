@@ -1,0 +1,47 @@
+[
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Beginner friendly / Per chi inizia"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Help welcome / Aiuto richiesto"
+  },
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Unexpected behavior / Comportamento inatteso"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "Improvement / Miglioramento"
+  },
+  {
+    "name": "security",
+    "color": "b60205",
+    "description": "Public hardening only / Solo interventi pubblici di sicurezza"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Guides and translations / Guide e traduzioni"
+  },
+  {
+    "name": "performance",
+    "color": "fbca04",
+    "description": "Speed and resources / Velocità e risorse"
+  },
+  {
+    "name": "memory",
+    "color": "5319e7",
+    "description": "Memory and recall / Memoria e recupero"
+  },
+  {
+    "name": "installer",
+    "color": "c5def5",
+    "description": "Windows distribution / Distribuzione Windows"
+  }
+]

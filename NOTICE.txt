@@ -1,0 +1,46 @@
+IRIS 2.0 Personale · 3.1.1 public source edition
+
+Independent adaptation and extension of IRIS AI v1.2.3.
+Upstream: https://github.com/FlowShift-in/IRIS-AI/tree/v1.2.3
+Commit: 6d1ddae34f9cd79cee9104cc7509e86fea6b47c3
+Copyright (c) 2026 Harsh Pandey — MIT License. Full original terms: LICENSE-IRIS.txt.
+
+Original work
+IRIS 2.0 Personale was developed by one person with support from AI tools for
+programming, development and analysis. New and adapted parts are distributed
+under the MIT License in LICENSE, with the collective copyright credit
+"IRIS 2.0 Personale contributors".
+
+Relationship to IRIS AI v1.2.3
+This edition started from the public IRIS AI v1.2.3 source and reworked or
+expanded it into a local-first Windows desktop assistant with Italian UI,
+Ollama/Qwen and cloud provider routing, local speech, desktop tools and
+approvals, agents, plugins, MCP, self-development and diagnostics. Patterns and
+code were reused or adapted mainly for conversation/memory persistence, IPC
+structure, PCM audio utilities and macro graph traversal; most components were
+rewritten or newly implemented. File-by-file provenance and license review
+notes are in docs/LICENSES.md. Preserve LICENSE-IRIS.txt and this NOTICE in
+redistributions.
+
+Third-party software
+The 178 locked npm dependencies declare MIT (165), ISC (5), OFL-1.1 (2) and one
+each of BlueOak-1.0.0, BSD-3-Clause, Apache-2.0, WTFPL, WTFPL OR ISC and
+WTFPL OR MIT. Exact versions and integrity hashes are in package-lock.json and
+docs/dependencies.csv. Selected notices are in licenses/; installed packages
+carry their own license files. Manrope and IBM Plex Mono use OFL-1.1.
+
+Not included in this source repository
+- AI model weights (for example Qwen/Ollama models).
+- Vosk speech models (separately distributed under Apache-2.0; see
+  https://alphacephei.com/vosk/models).
+- Piper runtime and voice models.
+- FreeLLMAPI (optional separate application, MIT License; its notice is kept
+  in licenses/FreeLLMAPI.txt for reference).
+- Electron/Chromium runtime binaries (downloaded by npm during installation;
+  their license notices ship with those packages and with built portable
+  distributions).
+- User profiles, API keys, logs and personal memory archives.
+
+Assets under assets/ (iris.svg, iris.ico, iris.png) are project artwork
+generated from the local icon source via scripts/icon.py; no upstream artwork
+is bundled. Redistributors must preserve the applicable notices above.

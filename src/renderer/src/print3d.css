@@ -1,0 +1,289 @@
+.cad {
+  max-width: 1480px;
+  margin: auto;
+  padding: clamp(18px, 2.4vw, 36px);
+  --edge: 1px solid #253951;
+}
+.cad > header,
+.cad-actions,
+.cad-result,
+.cad-slots,
+.cad-slots > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cad > header {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.cad h1 {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+.cad p,
+.cad small,
+.cad label,
+.cad-stats,
+.cad > header span {
+  font-size: 13px;
+  color: #a8bbd5;
+}
+.cad > header span,
+.cad-view-label {
+  font: 12px var(--mono);
+  letter-spacing: 0.5px;
+  color: var(--cyan);
+}
+.cad-layout {
+  display: grid;
+  grid-template-columns: clamp(272px, 26vw, 350px) minmax(0, 1fr);
+  gap: 20px;
+}
+.cad fieldset,
+.cad-view,
+.cad-stats {
+  border: var(--edge);
+  background: #0d1626;
+  border-radius: 16px;
+}
+.cad fieldset {
+  margin: 0;
+  padding: 19px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.cad label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cad select,
+.cad input:not([type="color"]) {
+  width: 100%;
+  min-width: 0;
+  border: var(--edge);
+  border-radius: 8px;
+  background: #070f1d;
+  padding: 9px 10px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.cad input:focus,
+.cad select:focus {
+  border-color: var(--cyan);
+}
+.cad-heading {
+  font-size: 14px;
+  font-weight: 700;
+}
+.cad-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+.cad-slots {
+  gap: 7px;
+}
+.cad-slots > div {
+  gap: 0;
+  flex: 1;
+  border: var(--edge);
+  border-radius: 9px;
+  justify-content: center;
+  opacity: 0.65;
+}
+.cad-slots .selected {
+  border-color: #57dfea;
+  background: #123341;
+  opacity: 1;
+}
+.cad-slots button {
+  padding: 9px 7px;
+  font: 13px var(--mono);
+}
+.cad-slots input {
+  width: 25px;
+  height: 32px;
+  padding: 2px;
+  cursor: pointer;
+}
+.cad-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+}
+.cad-view {
+  min-height: 320px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 32%, #192e48, #091120 85%);
+  display: grid;
+  place-items: center;
+}
+.cad-scene {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.cad-scene:active {
+  cursor: grabbing;
+}
+.cad-view-label,
+.cad-view small,
+.cad-reset {
+  position: absolute;
+  background: #091321dd;
+  border-radius: 8px;
+  padding: 7px 10px;
+  pointer-events: none;
+}
+.cad-view-label {
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+}
+.cad-view small {
+  bottom: 12px;
+  font-size: 12px;
+}
+.cad-reset {
+  top: 12px;
+  right: 12px;
+  pointer-events: auto;
+  font-size: 12px;
+}
+.cad-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 0;
+}
+.cad-stats div {
+  padding: 0 12px;
+  border-right: var(--edge);
+  font-size: 12px;
+}
+.cad-stats div:last-child {
+  border: 0;
+}
+.cad-stats b {
+  display: block;
+  color: var(--ink);
+  font: 14px var(--mono);
+  margin-top: 4px;
+}
+.cad-result {
+  color: #75dfc5;
+  min-height: 40px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cad-result svg {
+  flex: none;
+}
+.cad-result.invalid {
+  color: #ffac98;
+}
+.cad-actions button {
+  border: var(--edge);
+  border-radius: 11px;
+  min-height: 46px;
+  flex: 1;
+  background: #17283f;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cad-actions button:first-child {
+  color: #07141f;
+  background: var(--cyan);
+}
+.cad-actions button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+@media (max-width: 1100px) {
+  .cad-stats b {
+    font-size: 12px;
+  }
+  .cad-actions button {
+    font-size: 12px;
+  }
+}
+
+.cad .cad-light {
+  position: absolute;
+  bottom: 52px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #051225df;
+  color: var(--cyan);
+}
+.cad-light input[type="range"] {
+  width: 90px;
+  padding: 0;
+  accent-color: var(--cyan);
+}
+.cad-slots > div {
+  flex-direction: column;
+  padding: 7px 0;
+  opacity: 0.85;
+}
+.cad-slots button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-weight: bold;
+  background:
+    radial-gradient(
+      circle,
+      #0c1726 27%,
+      #9fb5cb 29%,
+      transparent 34%,
+      transparent 61%,
+      #030d17 64%
+    ),
+    repeating-radial-gradient(transparent 0 1px, #020c2055 1px 2px),
+    conic-gradient(
+      var(--filament),
+      white,
+      var(--filament),
+      #081633,
+      var(--filament),
+      white,
+      var(--filament),
+      #0b172b,
+      var(--filament)
+    );
+}
+.cad-slots .selected button {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--filament) 50%, transparent);
+}
+.cad-slots input {
+  height: 20px;
+  width: 32px;
+}
+.cad .cad-stats {
+  gap: 7px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.cad .cad-stats div {
+  padding: 10px 8px;
+  border: 1px solid #65dbff33;
+  border-radius: 10px;
+  color: var(--cyan);
+  background: linear-gradient(125deg, #17496866, #081428);
+}
+.cad .cad-stats div:nth-child(2) {
+  color: #a397ff;
+}
+.cad .cad-stats div:nth-child(3) {
+  color: #6eebc1;
+}

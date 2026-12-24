@@ -1,0 +1,16 @@
+gateway/
+node_modules/
+dist/
+release/
+models/
+qa/
+*.log
+*.tmp
+.env
+__pycache__/
+
+# Archivi e bundle preesistenti, mantenuti fuori dal controllo versione
+backup/
+src/main/logic.zip
+.DS_Store
+Thumbs.db

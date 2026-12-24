@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'"
+    />
+    <title>IRIS HUD</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 5px;
+        color: #eff8ff;
+        font: 14px "Segoe UI";
+        overflow: hidden;
+      }
+      main {
+        border: 1px solid #4986ab;
+        background: rgba(12, 16, 24, 0.88);
+        backdrop-filter: blur(18px);
+        border-radius: 18px;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-5px) scale(0.99);
+        transition:
+          opacity 0.14s,
+          transform 0.14s;
+        box-shadow: 0 0 5px #32dfff55;
+      }
+      .open {
+        opacity: 1;
+        transform: none;
+      }
+      .busy {
+        animation: pulse 1.5s ease-in-out infinite alternate;
+      }
+      @keyframes pulse {
+        to {
+          border-color: #65f3ff;
+          box-shadow:
+            0 0 6px #00d9ff,
+            inset 0 0 24px #137aff33;
+        }
+      }
+      form,
+      button,
+      .wave {
+        display: flex;
+        align-items: center;
+      }
+      form {
+        height: 64px;
+        gap: 8px;
+        padding: 0 13px;
+      }
+      button {
+        color: #b7cde3;
+        justify-content: center;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        border-radius: 11px;
+        height: 36px;
+        min-width: 36px;
+      }
+      button:hover,
+      button:focus-visible {
+        color: white;
+        background: #29507580;
+      }
+      #main {
+        color: #75edff;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+      #mic {
+        background: #15435580;
+        color: #6ce4ff;
+      }
+      #stop {
+        gap: 6px;
+        font-size: 11px;
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+        color: inherit;
+        background: none;
+        border: 0;
+        outline: none;
+        font: 18px "Segoe UI";
+        padding: 0 8px;
+        caret-color: #72edff;
+      }
+      input::placeholder {
+        color: #9baec5;
+        font-size: 16px;
+      }
+      .wave {
+        gap: 3px;
+        height: 28px;
+      }
+      i {
+        width: 3px;
+        height: 6px;
+        background: #67e7ff;
+        border-radius: 4px;
+      }
+      i:nth-child(even) {
+        height: 12px;
+        background: #538fff;
+      }
+      .busy i {
+        animation: sound 0.65s ease-in-out infinite alternate;
+      }
+      i:nth-child(2n) {
+        animation-delay: -0.4s;
+      }
+      i:nth-child(3n) {
+        animation-delay: -0.2s;
+      }
+      @keyframes sound {
+        to {
+          height: 26px;
+        }
+      }
+      #answer {
+        height: 0;
+        transition: height 0.21s ease-out;
+        overflow: hidden;
+      }
+      output {
+        display: block;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+        border-top: 1px solid #80cdff2b;
+        margin: 0 19px;
+        padding: 14px 5px 18px;
+        max-height: 364px;
+        overflow: auto;
+        user-select: text;
+        scrollbar-color: #487292 transparent;
+      }
+      @property --sweep {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+      }
+      main {
+        --tone: #6ceeff;
+        animation: orbit 7s linear infinite;
+        border: 1px solid transparent;
+        border-radius: 33px;
+        background:
+          linear-gradient(115deg, #0b192bf7, #0b1123fc) padding-box,
+          conic-gradient(
+              from var(--sweep),
+              #395a86,
+              var(--tone),
+              #4a428a,
+              #203d60,
+              var(--tone),
+              #395a86
+            )
+            border-box;
+        box-shadow: 0 0 5px color-mix(in srgb, var(--tone) 42%, transparent);
+        transition:
+          opacity 0.22s,
+          transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-radius 0.25s;
+      }
+      main.busy {
+        --tone: #ffd37a;
+        animation-duration: 1.75s;
+      }
+      main.listen {
+        --tone: #bf91ff;
+      }
+      main.reply {
+        --tone: #67ffcf;
+        border-radius: 26px;
+      }
+      #main {
+        color: var(--tone);
+        font-size: 12px;
+      }
+      #main:before {
+        content: "";
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px dashed var(--tone);
+        background: radial-gradient(
+          circle,
+          white 3%,
+          var(--tone) 12%,
+          transparent 44%,
+          var(--tone) 60%,
+          transparent 64%
+        );
+        box-shadow: 0 0 14px color-mix(in srgb, var(--tone) 35%, transparent);
+        animation:
+          orbit 3s linear infinite,
+          beat 1.3s ease-in-out infinite alternate;
+        margin-right: 10px;
+      }
+      .wave i {
+        background: var(--tone);
+        width: 2px;
+      }
+      .wave i:nth-child(even) {
+        opacity: 0.6;
+      }
+      button {
+        border-radius: 50%;
+      }
+      #mic {
+        color: var(--tone);
+      }
+      #stop {
+        border-radius: 18px;
+        background: #1a2539;
+      }
+      @keyframes orbit {
+        to {
+          --sweep: 360deg;
+        }
+      }
+      @keyframes beat {
+        to {
+          transform: scale(0.88) rotate(60deg);
+          filter: brightness(1.45);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <form>
+        <button type="button" id="main" title="Apri IRIS">IRIS</button>
+        <span class="wave" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ></span>
+        <input
+          autofocus
+          maxlength="4000"
+          placeholder="Chiedi a IRIS…"
+          aria-label="Comando"
+        />
+        <button type="button" id="mic" aria-label="Microfono">
+          <svg viewBox="0 0 24 24">
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+          </svg>
+        </button>
+        <button aria-label="Invia">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        </button>
+        <button type="button" id="stop" title="Interrompi">
+          <svg viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="3" /></svg
+          >ESC
+        </button>
+      </form>
+      <div id="answer">
+        <output lang="it" aria-atomic="true" aria-live="polite"></output>
+      </div>
+    </main>
+    <script src="hud.js"></script>
+  </body>
+</html>
