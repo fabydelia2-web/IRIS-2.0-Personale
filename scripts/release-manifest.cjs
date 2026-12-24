@@ -17,12 +17,16 @@ const assets = hashes.map((name) => {
     type: name.endsWith('.exe') ? 'Windows x64 installer (unsigned)' : 'SHA-256 checksum file',
     bytes: bytes.length,
     sha256,
-    signed: false
+    signed: false,
+    signer: 'unsigned'
   }
 })
 const fileSha = (relative) => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, relative))).digest('hex')
 const command = (cmd, args) => {
   try {
+    if (process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd)) {
+      return execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `${cmd} ${args.join(' ')}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    }
     return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
   } catch {
     return ''
