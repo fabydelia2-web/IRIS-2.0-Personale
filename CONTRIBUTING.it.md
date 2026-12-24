@@ -34,7 +34,7 @@ Manteniamo solo ciò che serve a proteggere utenti, collaboratori e progetto:
 
 ## Per iniziare
 
-1. Leggi la [guida tecnica](docs/DEVELOPMENT.it.md) e la [guida all’installazione](docs/INSTALL.it.md). Crea un fork del repository e un ramo da `main`; anche fork ed esperimenti diretti sono benvenuti.
+1. Leggi la [guida tecnica](docs/DEVELOPMENT.it.md) e la [guida all’installazione](docs/INSTALL.it.md). Crea un fork di [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) e un ramo da `main`; anche fork ed esperimenti diretti sono benvenuti. Cerca i [primi contributi](https://github.com/fabydelia2-web/IRIS-2.0-Personale/labels/good%20first%20issue) o apri una discussione nelle [Discussioni](https://github.com/fabydelia2-web/IRIS-2.0-Personale/discussions).
 2. Fai la tua modifica. Le modifiche piccole e mirate sono più facili da revisionare, ma lavori ambiziosi e sperimentali sono benvenuti. Apri una pull request in bozza o una segnalazione quando vuoi un primo riscontro, non come obbligo.
 3. Su un profilo Windows temporaneo esegui `npm.cmd run build`, `npm.cmd test` e, quando possibile, `python scripts/check.py --voice --italiano`. Vedi la [guida tecnica](docs/DEVELOPMENT.it.md) per altri controlli. Usa dati sintetici e tieni chiavi, profili, log, modelli e binari fuori dai commit.
 4. Aggiorna la documentazione in inglese e italiano quando la modifica riguarda utenti o collaboratori. Se non ti senti sicuro in entrambe le lingue, scrivi in quella che conosci e segnalalo; qualcuno può aiutarti con l’altra versione.

@@ -4,7 +4,7 @@
 
 **Your PC. Your AI. Your Rules.**
 
-**Status: prepared, not yet published.** This is a source release. There is no SETUP.exe, installer, signed binary or approved download attachment for 3.1.1. Earlier local executables and ZIPs are not release assets and do not match the current source.
+**Status: published on 2026-12-24 as a source-only release.** Official repository: [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) · Release: [v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1). This release contains a source archive, `release-manifest.json` and `SHA256SUMS.txt`. There is no SETUP.exe, installer, signed binary or approved executable download for 3.1.1. Earlier local executables and ZIPs are not release assets and do not match the current source. See [official distributions and download verification](DISTRIBUTION.md), [verifiable builds](BUILD-VERIFICATION.md), [Windows code signing](CODE-SIGNING.md) and [known security issues](KNOWN-VULNERABILITIES.md).
 
 ## What is in 3.1.1
 
@@ -25,16 +25,17 @@
 
 ## Installation
 
-Follow the [Windows source guide](INSTALL.md). Build in a new folder with `IRIS_ISOLATED_BUILD=1`, `npm.cmd ci`, `node node_modules/electron/install.js` and `npm.cmd start`. No installer is supplied; do not treat an unverified local EXE as a release artifact.
+Follow the [Windows source guide](INSTALL.md). Clone [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) at tag `v3.1.1` or download the release source archive, then build in a new folder with `IRIS_ISOLATED_BUILD=1`, `npm.cmd ci`, `node node_modules/electron/install.js` and `npm.cmd start`. No installer is supplied; do not treat an unverified local EXE as a release artifact. A local portable build is unsigned and not an official binary; verify source commit and hashes as described in [build verification](BUILD-VERIFICATION.md).
 
 ## Verification performed on this snapshot
 
-- Node suite: **243/243 passed**, 0 failed, 0 skipped (~9.5 s).
-- Italian voice E2E `python scripts/check.py --voice --italiano`: **ALL PASSED** (simulated audio, local model, vision, Piper UI, plugins, MCP, agents).
-- Extra E2E `python scripts/check.py --extra`: exit 0.
-- Document worker `python scripts/check_docs.py`: passed; conversation check `node scripts/check_conversation.cjs`: passed (WAV generation and SAPI fallback; no human listening).
-- Build: exit 0; dependency audit: 0 known vulnerabilities in the audited lockfile.
-- Not performed for this release: clean-machine packaged E2E, signed installer, real webcam `--live`, live cloud/Telegram credentials, human perceptual voice review. Run Windows CI on the published commit.
+- Node suite: **243/243 passed**, 0 failed, 0 skipped (~14.5 s).
+- Build: exit 0; `npm audit --audit-level=moderate`: **0 known vulnerabilities**.
+- Workspace guard: `python .github/check.py` passed (dependency inventory, bilingual links, blocked paths and secret-pattern scan over Git objects).
+- Document worker `python scripts/check_docs.py`: passed; conversation check `node scripts/check_conversation.cjs`: passed (native Piper voices and SAPI fallback; no human listening).
+- Desktop Playwright E2E: **blocked in the release environment** because optional Vosk models are not included in the repository. The `--extra` run completed the simulated camera and microphone checks and then stopped at `start-voice` with the explicit message `Modello vocale mancante (it, en)`; the base and `--voice` runs require the same models. This is an optional-resource gap, not a passing result.
+- Windows CI (`Windows verification / Verifica Windows`): runs on `main` and pull requests; results for the tagged commit are on the repository Actions page.
+- Not performed for this release: clean-machine packaged E2E, signed installer, real webcam `--live`, live cloud/Telegram credentials, human perceptual voice review.
 
 ## Known limitations
 

@@ -2,11 +2,17 @@
 
 [Italiano](README.it.md)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release v3.1.1](https://img.shields.io/badge/release-v3.1.1-blue.svg)](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1)
+[![Windows verification](https://github.com/fabydelia2-web/IRIS-2.0-Personale/actions/workflows/windows.yml/badge.svg)](https://github.com/fabydelia2-web/IRIS-2.0-Personale/actions/workflows/windows.yml)
+
+![IRIS 2.0 Personale](assets/social-preview.png)
+
 **Your PC. Your AI. Your Rules.**
 
 IRIS is a personal AI assistant for Windows with persistent memory, local voice interaction, multiple AI providers and tools that can act on your computer. The desktop interface is in Italian. The current source version is **3.1.1**.
 
-**Public source edition.** No SETUP.exe, installer or approved binary is available for this revision: build from source using the [Windows guide](docs/INSTALL.md). No AI model weights are included in this repository. IRIS is released under the [MIT license](LICENSE), preserving the upstream [IRIS AI](LICENSE-IRIS.txt) notice in [NOTICE.txt](NOTICE.txt).
+**Published source release.** Official repository: [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) · Release: [v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1). Version 3.1.1 is published as a **source-only release** with a source archive, `release-manifest.json` and `SHA256SUMS.txt`. No official SETUP.exe, installer, signed binary or approved executable download is available: build from source using the [Windows guide](docs/INSTALL.md). Only files listed on the canonical repository's Releases page with a matching release manifest are official; forks and copies are independent unless explicitly stated. See [official distributions and download verification](docs/DISTRIBUTION.md). No AI model weights are included in this repository. IRIS is released under the [MIT license](LICENSE), preserving the upstream [IRIS AI](LICENSE-IRIS.txt) notice in [NOTICE.txt](NOTICE.txt). IRIS is not claimed to be 100% secure; review the [security policy](SECURITY.md) and [known security issues](docs/KNOWN-VULNERABILITIES.md).
 
 ## What IRIS does
 
@@ -18,7 +24,7 @@ IRIS is a personal AI assistant for Windows with persistent memory, local voice 
 
 ## Try a small task
 
-1. Follow the [Windows source guide](docs/INSTALL.md). No installer is supplied; wait for a tested asset if you prefer one.
+1. Follow the [Windows source guide](docs/INSTALL.md). The 3.1.1 release is source-only; no installer or signed binary is supplied.
 2. Open **Motori e API** and select an existing local model. Keep autonomous actions and Telegram off for the first session.
 3. In **Assistente**, try “Suggest three titles for a travel journal.” Save one in **Note**. Open **Memoria** to review remembered details.
 
@@ -32,6 +38,8 @@ There is no company or team behind IRIS: curiosity and persistence sustained the
 
 ## Find your way
 
-- [FAQ](docs/FAQ.md) · [Support](SUPPORT.md) · [Report a vulnerability privately](SECURITY.md)
+- [Discussions](https://github.com/fabydelia2-web/IRIS-2.0-Personale/discussions) · [Issues](https://github.com/fabydelia2-web/IRIS-2.0-Personale/issues) · [Good first issues](https://github.com/fabydelia2-web/IRIS-2.0-Personale/labels/good%20first%20issue) · [Contributing](CONTRIBUTING.md)
+- [FAQ](docs/FAQ.md) · [Support](SUPPORT.md) · [Report a vulnerability privately](SECURITY.md) · [Known security issues](docs/KNOWN-VULNERABILITIES.md)
+- [Official distributions and download verification](docs/DISTRIBUTION.md) · [Verifiable builds](docs/BUILD-VERIFICATION.md) · [Windows code signing](docs/CODE-SIGNING.md)
 - [Architecture and tests](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Conduct](CODE_OF_CONDUCT.md)
-- [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Release notes](docs/RELEASE.md) · [Licensing](docs/LICENSES.md) · [Publication process](docs/PUBLISH.md)
+- [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Release notes](docs/RELEASE.md) · [Licensing](docs/LICENSES.md) · [Publication process](docs/PUBLISH.md) · [Promotion kit](docs/PROMOTION.md)

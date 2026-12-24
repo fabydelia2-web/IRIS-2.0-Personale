@@ -2,7 +2,9 @@
 
 [English](INSTALL.md)
 
-**SETUP.exe o installer non sono disponibili per la 3.1.1.** Il repository è un albero di sorgenti; uno ZIP dei sorgenti richiede una compilazione. Nessuno ZIP portatile fa parte di questa release. Git non include pesi di modelli IA.
+**SETUP.exe o installer non sono disponibili per la 3.1.1.** La [release ufficiale v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) è di soli sorgenti: usa l’archivio sorgenti della release oppure clona [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale). Uno ZIP dei sorgenti richiede una compilazione; nessuno ZIP portatile o eseguibile fa parte di questa release. Git non include pesi di modelli IA.
+
+Prima di usare qualsiasi archivio o eseguibile, controlla origine e integrità con [distribuzioni ufficiali e verifica download](DISTRIBUTION.it.md). Qualsiasi eseguibile che si presenti come installer di IRIS fuori dalla pagina Releases del repository canonico **non** è una release ufficiale. Per una verifica più forte dei sorgenti clona il commit con tag e confronta `git rev-parse HEAD` con il manifest, come descritto in [build verificabili](BUILD-VERIFICATION.it.md).
 
 ## Requisiti
 
@@ -36,3 +38,5 @@ In alternativa, dopo l’installazione delle dipendenze, fai doppio clic su `run
 Su un profilo Windows temporaneo esegui `npm.cmd test` (243 test Node nella revisione verificata). Con Python 3.11 e Playwright installati esegui `python scripts/check.py --voice --italiano` per provare l’app desktop con dispositivi audio simulati. Vedi la [guida tecnica](DEVELOPMENT.it.md) per i controlli aggiuntivi.
 
 Al termine chiudi app e terminale. Il profilo Windows conserva i dati tra le sessioni; consulta [privacy](PRIVACY.it.md), [soluzioni comuni](FAQ.it.md) e [note di rilascio](RELEASE.it.md). Per rimuovere l’app elimina la cartella; valuta la cancellazione di `%APPDATA%\IRIS 2.0 Personale` solo se non ti servono memorie, note o chiavi.
+
+Windows può avvisare che un pacchetto compilato localmente non è firmato (“editore sconosciuto”). È atteso senza certificato di firma; non disattivare Defender, SmartScreen o UAC. Vedi [firma digitale](CODE-SIGNING.it.md).

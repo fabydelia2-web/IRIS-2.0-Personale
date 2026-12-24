@@ -4,7 +4,7 @@
 
 **Your PC. Your AI. Your Rules.**
 
-**Stato: preparata, non ancora pubblicata.** È una release dei sorgenti. Per la 3.1.1 non esistono SETUP.exe, installer, binari firmati o allegati di download approvati. Eseguibili e ZIP locali precedenti non sono allegati di release e non corrispondono ai sorgenti attuali.
+**Stato: pubblicata il 24 dicembre 2026 come release di soli sorgenti.** Repository ufficiale: [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) · Release: [v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1). La release contiene archivio sorgenti, `release-manifest.json` e `SHA256SUMS.txt`. Per la 3.1.1 non esistono SETUP.exe, installer, binari firmati o allegati eseguibili approvati. Eseguibili e ZIP locali precedenti non sono allegati di release e non corrispondono ai sorgenti attuali. Vedi [distribuzioni ufficiali e verifica download](DISTRIBUTION.it.md), [build verificabili](BUILD-VERIFICATION.it.md), [firma digitale Windows](CODE-SIGNING.it.md) e [problemi di sicurezza noti](KNOWN-VULNERABILITIES.it.md).
 
 ## Cosa contiene la 3.1.1
 
@@ -25,16 +25,17 @@
 
 ## Installazione
 
-Segui la [guida Windows dai sorgenti](INSTALL.it.md). Compila in una cartella nuova con `IRIS_ISOLATED_BUILD=1`, `npm.cmd ci`, `node node_modules/electron/install.js` e `npm.cmd start`. Non è fornito alcun installer; non trattare un EXE locale non verificato come allegato di release.
+Segui la [guida Windows dai sorgenti](INSTALL.it.md). Clona [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) al tag `v3.1.1` oppure scarica l’archivio sorgenti della release, poi compila in una cartella nuova con `IRIS_ISOLATED_BUILD=1`, `npm.cmd ci`, `node node_modules/electron/install.js` e `npm.cmd start`. Non è fornito alcun installer; non trattare un EXE locale non verificato come allegato di release. Una build portatile locale non è firmata e non è un binario ufficiale; verifica commit sorgente e hash come descritto in [verifica della build](BUILD-VERIFICATION.it.md).
 
 ## Verifiche eseguite su questa istantanea
 
-- Suite Node: **243/243 superati**, 0 falliti, 0 saltati (~9,5 s).
-- E2E voce italiano `python scripts/check.py --voice --italiano`: **ALL PASSED** (audio simulato, modello locale, visione, UI Piper, plugin, MCP, agenti).
-- E2E aggiuntivo `python scripts/check.py --extra`: uscita 0.
-- Worker documenti `python scripts/check_docs.py`: superato; verifica conversazione `node scripts/check_conversation.cjs`: superata (generazione WAV e fallback SAPI; nessun ascolto umano).
-- Build: uscita 0; audit dipendenze: 0 vulnerabilità note nel lockfile verificato.
-- Non eseguiti per questa release: E2E pacchettizzato su macchina pulita, installer firmato, `--live` con webcam reale, credenziali cloud/Telegram reali, ascolto percettivo umano della voce. Eseguire la CI Windows sul commit pubblicato.
+- Suite Node: **243/243 superati**, 0 falliti, 0 saltati (~14,5 s).
+- Build: uscita 0; `npm audit --audit-level=moderate`: **0 vulnerabilità note**.
+- Controllo dell’albero: `python .github/check.py` superato (inventario dipendenze, link bilingui, percorsi bloccati e scansione di schemi segreti sugli oggetti Git).
+- Worker documenti `python scripts/check_docs.py`: superato; verifica conversazione `node scripts/check_conversation.cjs`: superata (voci native Piper e fallback SAPI; nessun ascolto umano).
+- E2E desktop Playwright: **bloccati nell’ambiente di release** perché i modelli Vosk facoltativi non sono inclusi nel repository. L’esecuzione `--extra` ha completato i controlli simulati di fotocamera e microfono e si è fermata su `start-voice` con il messaggio esplicito `Modello vocale mancante (it, en)`; anche le esecuzioni base e `--voice` richiedono gli stessi modelli. È una lacuna di risorse opzionali, non un risultato superato.
+- CI Windows (`Windows verification / Verifica Windows`): gira su `main` e sulle pull request; i risultati per il commit con tag sono nella pagina Actions del repository.
+- Non eseguiti per questa release: E2E pacchettizzato su macchina pulita, installer firmato, `--live` con webcam reale, credenziali cloud/Telegram reali, ascolto percettivo umano della voce.
 
 ## Limiti noti
 

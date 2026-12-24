@@ -4,7 +4,19 @@
 
 ### Esiste un installer o un download?
 
-Non sono pubblicati installer o binari verificati per la 3.1.1. Compila dai sorgenti con la [guida](INSTALL.it.md). Eseguibili locali o vecchi ZIP non verificati non sono allegati di release.
+Per la 3.1.1 non sono disponibili installer, binari firmati o eseguibili ufficiali. La [release dei sorgenti v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) pubblica archivio sorgenti, `release-manifest.json` e `SHA256SUMS.txt`. Compila dai sorgenti con la [guida](INSTALL.it.md). Eseguibili locali o vecchi ZIP non verificati non sono allegati di release. Sono ufficiali solo i file nella pagina Releases del repository canonico con manifest corrispondente; vedi [distribuzioni ufficiali e verifica download](DISTRIBUTION.it.md).
+
+### Come riconosco una build ufficiale?
+
+Controlla proprietario del repository, pagina Releases, tag/commit, versione, manifest di release e SHA-256 del file scaricato; se firmata, verifica l’identità del firmatario Authenticode. Fork e build modificate sono indipendenti e devono dichiararsi non ufficiali. Per la 3.1.1 la release ufficiale è di soli sorgenti; non esiste alcun binario ufficiale. Vedi [distribuzioni ufficiali](DISTRIBUTION.it.md).
+
+### Perché Windows mostra un avviso per una build locale?
+
+Un eseguibile compilato localmente non ha un certificato di firma affidabile, quindi Windows può mostrare “editore sconosciuto” o avvisi SmartScreen. È atteso; non disattivare Defender, SmartScreen o UAC. Verifica sorgente/hash e vedi [firma digitale](CODE-SIGNING.it.md).
+
+### IRIS è sicuro al 100%?
+
+No. Nessun software lo è. Consulta la [politica di sicurezza](../SECURITY.it.md), i [problemi di sicurezza noti](KNOWN-VULNERABILITIES.it.md) e la [guida alla privacy](PRIVACY.it.md), mantieni attive le approvazioni e verifica i download.
 
 ### Quale licenza si applica?
 

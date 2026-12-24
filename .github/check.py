@@ -29,7 +29,8 @@ with open('docs/dependencies.csv', encoding='utf8', newline='') as f:
 
 pages = ['README', 'CONTRIBUTING', 'CODE_OF_CONDUCT', 'SECURITY', 'SUPPORT', 'ROADMAP',
          'docs/INSTALL', 'docs/PRIVACY', 'docs/FAQ', 'docs/DEVELOPMENT', 'docs/LICENSES',
-         'docs/RELEASE', 'docs/PUBLISH']
+         'docs/RELEASE', 'docs/PUBLISH', 'docs/DISTRIBUTION', 'docs/BUILD-VERIFICATION',
+         'docs/CODE-SIGNING', 'docs/KNOWN-VULNERABILITIES', 'docs/PROMOTION']
 for page in pages:
     for suffix in ['.md', '.it.md']:
         path = Path(page + suffix)

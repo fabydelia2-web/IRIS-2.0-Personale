@@ -4,7 +4,19 @@
 
 ### Is there an installer or a download?
 
-No verified installer or binary is published for 3.1.1. Build from source with [the guide](INSTALL.md). Unverified local executables or old ZIPs are not release assets.
+No installer, signed binary or official executable is available for 3.1.1. The official [v3.1.1 source release](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) publishes a source archive, `release-manifest.json` and `SHA256SUMS.txt`. Build from source with [the guide](INSTALL.md). Unverified local executables or old ZIPs are not release assets. Only files on the canonical repository's Releases page with a matching manifest are official; see [official distributions and download verification](DISTRIBUTION.md).
+
+### How do I know a build is official?
+
+Check the repository owner, release page, tag/commit, version, release manifest and SHA-256 of the downloaded file; if signed, check the Authenticode signer identity. Forks and modified builds are independent and must be labeled as unofficial. For 3.1.1 the official release is source-only; no official binary exists. See [official distributions](DISTRIBUTION.md).
+
+### Why does Windows show a warning for a local build?
+
+A locally packaged executable has no trusted code-signing certificate, so Windows may show "unknown publisher" or SmartScreen warnings. That is expected; do not disable Defender, SmartScreen or UAC. Verify the source/hash and see [code signing](CODE-SIGNING.md).
+
+### Is IRIS 100% secure?
+
+No. No software is. Review the [security policy](../SECURITY.md), [known security issues](KNOWN-VULNERABILITIES.md) and [privacy guide](PRIVACY.md), keep approvals enabled and verify downloads.
 
 ### What license applies?
 

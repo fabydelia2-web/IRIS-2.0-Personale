@@ -34,7 +34,7 @@ We keep only what is needed to protect users, contributors and the project:
 
 ## Getting started
 
-1. Read the [developer guide](docs/DEVELOPMENT.md) and [setup guide](docs/INSTALL.md). Fork the repository and create a branch from `main`; forks and direct experiments are welcome too.
+1. Read the [developer guide](docs/DEVELOPMENT.md) and [setup guide](docs/INSTALL.md). Fork [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) and create a branch from `main`; forks and direct experiments are welcome too. Look for [good first issues](https://github.com/fabydelia2-web/IRIS-2.0-Personale/labels/good%20first%20issue) or start a thread in [Discussions](https://github.com/fabydelia2-web/IRIS-2.0-Personale/discussions).
 2. Make your change. Small, focused changes are easier to review, but ambitious and experimental work is welcome. Open a draft pull request or an issue whenever you want early feedback, not as a requirement.
 3. On a disposable Windows profile, run `npm.cmd run build`, `npm.cmd test` and, when possible, `python scripts/check.py --voice --italiano`. See [development](docs/DEVELOPMENT.md) for more checks. Use synthetic data and keep keys, profiles, logs, models and binaries out of commits.
 4. Update documentation in English and Italian when your change affects users or contributors. If you are not comfortable in both languages, write in the one you know and say so; someone can help with the other version.

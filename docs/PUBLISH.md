@@ -2,13 +2,13 @@
 
 [Italiano](PUBLISH.it.md)
 
-**Current state:** this folder is a prepared, isolated public copy on a clean `main` branch. Nothing has been pushed, published, released or made public. No GitHub remote has been added by the preparation. Publication requires the owner’s explicit approval.
+**Current state:** published on 2026-12-24 as the public repository [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale) with the source-only release [v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1). The private engineering history was archived separately and is not part of the public repository. Publication was explicitly authorized by the owner; keep the checklist below for future releases and settings changes. Distribution rules, manifest fields and verification steps are defined in [official distributions](DISTRIBUTION.md) and [build verification](BUILD-VERIFICATION.md); signing requirements are in [code signing](CODE-SIGNING.md).
 
 1. **Freeze and authority.** Confirm the [license review](LICENSES.md): ownership of personal changes, artwork and documentation, approval of the collective credit in [LICENSE](../LICENSE) and of the [NOTICE](../NOTICE.txt). Review the exact commit and author identity. Keep private engineering records, personal profiles, models, logs and old binaries out of the public tree; this copy excludes them.
 
 2. **Verify the public tree.** Require `git status --porcelain` empty and record `git rev-parse HEAD`. Run `python .github/check.py`, `npm.cmd ci`, `npm.cmd audit --audit-level=moderate`, `node node_modules/electron/install.js`, `npm.cmd run build`, `npm.cmd test` and the relevant E2E checks from [development](DEVELOPMENT.md). CI must pass on the exact public `main` commit. A pattern scan is a guardrail, not a complete security audit.
 
-3. **GitHub repository settings.** Only with authorization create an empty repository and push `main` (never overwrite or blindly push to an existing private remote). Suggested About description:
+3. **GitHub repository settings.** Only with authorization create an empty repository and push `main` (never overwrite or blindly push to an existing private remote). Record the chosen canonical repository URL in README and [official distributions](DISTRIBUTION.md) before the first release. Suggested About description:
 
    > **Your PC. Your AI. Your Rules.** — IRIS 2.0 Personale: local-first Windows AI assistant with persistent memory, voice, Ollama/cloud providers, approved desktop tools, agents, plugins and MCP. Italian UI; English/Italian docs; MIT license.
 
@@ -23,8 +23,8 @@
    ```
    Wait for the `Windows verification / Verifica Windows` workflow to pass on that SHA.
 
-5. **First release draft.** In Releases → Draft a new release choose an unused `v3.1.1` tag targeting the verified SHA. Use the bilingual [release notes](RELEASE.md) and [template](../.github/RELEASE_TEMPLATE.md). No installer or binary may be attached unless built from the verified commit, tested on a clean Windows x64 machine, checked for notices/license texts and accompanied by byte size and SHA-256. Do not upload the old local release EXE/ZIPs.
+5. **First release draft.** In Releases → Draft a new release choose an unused `v3.1.1` tag targeting the verified SHA. Use the bilingual [release notes](RELEASE.md) and [template](../.github/RELEASE_TEMPLATE.md). No installer or binary may be attached unless built from the verified commit, tested on a clean Windows x64 machine, checked for notices/license texts and accompanied by byte size and SHA-256. Do not upload the old local release EXE/ZIPs. Before publishing, fill and attach `release-manifest.json` and `SHA256SUMS.txt` with exact version, tag, full commit, build/publication UTC dates, workflow/provenance, changelog, signing status and hashes computed on the **final uploaded files after signing/packaging**. Download the draft assets again from GitHub and recompute size/hash; publish only if they match. If a binary is signed, follow [code signing](CODE-SIGNING.md) and declare signer identity; otherwise mark it `unsigned`. Use immutable release protection if available.
 
 6. **Source asset.** If an archive is attached, generate it from the verified commit with `git archive --format=zip -o ../IRIS-3.1.1-source.zip HEAD`, inspect it, compute `Get-FileHash -Algorithm SHA256 -LiteralPath <file>` and recheck after download. Keep any unverified asset out.
 
-7. **Final approval.** Check links and downloads as a signed-out visitor. Obtain separate explicit approvals for repository visibility and release publication. Only then change visibility, verify private reporting and publish the draft.
+7. **Final approval.** Check links and downloads as a signed-out visitor. The initial publication of the repository and of the 3.1.1 source release was explicitly approved by the owner on 2026-12-24. For future visibility changes or releases, obtain explicit approval, verify private reporting and publish only after the draft assets match the manifest.

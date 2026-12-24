@@ -2,7 +2,9 @@
 
 [Italiano](INSTALL.it.md)
 
-**No SETUP.exe or installer is available for 3.1.1.** The repository is a source tree; a source ZIP requires a build. No portable ZIP is part of this release. No AI model weights are included in Git.
+**No SETUP.exe or installer is available for 3.1.1.** The official [v3.1.1 release](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) is source-only: use the release source archive or clone [github.com/fabydelia2-web/IRIS-2.0-Personale](https://github.com/fabydelia2-web/IRIS-2.0-Personale). A source ZIP requires a build; no portable ZIP or executable is part of this release. No AI model weights are included in Git.
+
+Before using any archive or executable, check its origin and integrity with [official distributions and download verification](DISTRIBUTION.md). Any executable claiming to be an IRIS installer outside the canonical repository's Releases page is **not** an official release. For a stronger source check, clone the tagged commit and compare `git rev-parse HEAD` with the release manifest as described in [verifiable builds](BUILD-VERIFICATION.md).
 
 ## Requirements
 
@@ -36,3 +38,5 @@ Alternatively, after dependencies are installed, double-click `run_build.bat` in
 On a disposable Windows profile run `npm.cmd test` (243 Node tests in the audited revision). With Python 3.11 and Playwright installed, run `python scripts/check.py --voice --italiano` to exercise the desktop app with simulated audio devices. See [development](DEVELOPMENT.md) for extra checks.
 
 Close the app and terminal when done. Your Windows profile retains data between runs; see [privacy](PRIVACY.md), [troubleshooting](FAQ.md) and [release notes](RELEASE.md). To remove the app, delete the folder; review and optionally delete `%APPDATA%\IRIS 2.0 Personale` only if you do not need its memories, notes or keys.
+
+Windows may warn that a locally built package is unsigned ("unknown publisher"). That is expected without a code-signing certificate; do not disable Defender, SmartScreen or UAC. See [code signing](CODE-SIGNING.md).
