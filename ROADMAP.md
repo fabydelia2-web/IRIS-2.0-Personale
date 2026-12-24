@@ -6,7 +6,7 @@ Proposed priorities, without committed dates. Track each item with a reproducibl
 
 1. **Public source line.** Keep the copyright credit and redistribution rights reviewed, keep sensitive engineering records and profiles out of the public tree, and keep Windows CI green on the exact public `main` commit.
 
-2. **Portable release.** Verify notices and clean-machine startup, test voice and desktop permissions, and record byte sizes and SHA-256 hashes on final artifacts. Publish a release manifest tied to the source commit and build date, and evaluate code signing before recommending official binaries. Evaluate a separate installer only after dedicated install and uninstall tests.
+2. **Installer and signed releases.** The 3.2.0 installer is published unsigned with checksums and manifest; remaining work includes a clean VM/Windows test, controlled reproducibility, code signing and automatic updates. Verify notices, voice and desktop permissions on representative hardware too.
 
 3. **Community on-ramp.** Improve first-run guidance, collect onboarding problems in both languages, and reproduce memory, accessibility and performance reports with synthetic data.
 

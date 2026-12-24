@@ -1,0 +1,29 @@
+# Embedded Python runtime for the installed Windows application.
+# Pinned direct and transitive packages; downloaded only at build time.
+psutil==7.2.2
+pywin32==311
+pypiwin32==223
+pycaw==20251023
+comtypes==1.4.16
+numpy==2.4.6
+lxml==6.1.1
+trimesh==5.2.6
+networkx==3.6.1
+pillow==13.0.0
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+Shapely==2.2.0
+pyclipper==1.4.0
+PyYAML==6.0.5
+screen-brightness-control==0.27.2
+uiautomation==2.0.29
+wmi==1.5.1
+colorama==0.4.6
+tqdm==4.70.2
+six==1.17.0
+protobuf==7.37.1
+flatbuffers==26.12.11
+packaging==26.4
+piper-tts==1.9.2
+pathvalidate==3.3.1

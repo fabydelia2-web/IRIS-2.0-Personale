@@ -47,8 +47,15 @@ fs.writeFileSync(path.join(root, 'IRIS 2.0 Personale.exe'), Buffer.from(exe.gene
 for (const n of fs.readdirSync('dist'))
   if (!n.includes('-test.')) copy(path.join('dist', n), path.join(target, 'dist', n))
 copy('LICENSE-IRIS.txt', path.join(target, 'LICENSE-IRIS.txt'))
+if (fs.existsSync('build/python-runtime/python.exe')) {
+  copy('build/python-runtime', path.join(root, 'resources', 'python'))
+  copy('requirements-runtime.txt', path.join(root, 'resources', 'python', 'requirements-runtime.txt'))
+  if (fs.existsSync('THIRD_PARTY_LICENSES.txt')) copy('THIRD_PARTY_LICENSES.txt', path.join(root, 'Licenze', 'Python-runtime.txt'))
+} else {
+  console.warn('Runtime Python incorporato assente: esegui npm run runtime prima di creare il setup.')
+}
 if (fs.existsSync('models')) copy('models', path.join(target,'models'))
-else console.warn('Vosk assente. Ascolto non disponibile in questa build.')
+else console.warn('Vosk assente: verra scaricato dalla guida al primo avvio.')
 for (const n of [
   'unpdf',
   'vosk-koffi/lib',

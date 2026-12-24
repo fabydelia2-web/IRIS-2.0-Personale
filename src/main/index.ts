@@ -80,21 +80,28 @@ import { McpManager } from './mcp'
 import { SelfDev, draftChange } from './selfdev'
 import { readVoiceConfig, updateVoiceConfig, publicVoiceConfig, type VoiceConfig } from './tts'
 import { createDisplayGrant } from './display-permissions'
-import { voiceModelError } from './voice-models'
+import { voiceModelError, voiceModelComplete, voiceModelsStatus, installVoiceModel } from './voice-models'
+import { configureBundledRuntime } from './python-runtime'
 let closeJobs = () => {}
 let jobEngine: ReturnType<typeof jobs> | undefined
 let stopVision = () => {}
 let closeExtras = () => {}
-import { brainConfig, BrainPool, publicBrains, updateBrains, testOllama } from './brain-router'
+import { brainConfig, BrainPool, publicBrains, updateBrains, testOllama, transportFetch, localOllama } from './brain-router'
 import { complete, OnlineChat, updateConfig, publicConfig, catalog, probe } from './online'
 const selfTest = process.argv.includes('--prova-iris')
+const firstRunForce = process.argv.includes('--collaudo-primo-avvio')
 const test = selfTest || (!app.isPackaged && !!process.env.IRIS_TEST_PROFILE)
+const selfTestProfile = process.env.IRIS_SELF_TEST_PROFILE
 const home = selfTest
-  ? fs.mkdtempSync(path.join(os.tmpdir(), 'iris-test-win-'))
+  ? selfTestProfile
+    ? path.resolve(selfTestProfile)
+    : fs.mkdtempSync(path.join(os.tmpdir(), 'iris-test-win-'))
   : test
     ? process.env.IRIS_TEST_PROFILE!
     : path.join(app.getPath('appData'), 'IRIS 2.0 Personale')
+const homePreexisting = fs.existsSync(home)
 fs.mkdirSync(home, { recursive: true })
+configureBundledRuntime(home)
 app.setPath('userData', home)
 app.setName('IRIS 2.0 Personale')
 app.setAppUserModelId('IRIS.Personale.Desktop.2')
@@ -300,13 +307,15 @@ async function systemStats() {
   vision.setIntervalMs(visionModeInterval())
   return { ...base, ...gpuStats, gpuName: gpuSnapshot?.gpu, temperature: gpuSnapshot?.temperature }
 }
+function voiceModelsRoot() {
+  const appModels = path.join(root, 'models')
+  if (!app.isPackaged && voiceModelComplete(appModels, 'it')) return appModels
+  return path.join(home, 'models')
+}
 async function startVoice() {
   if (ready) return ready
-  const models = path.join(root, 'models')
-  const complete = (lang: string) =>
-    ['am/final.mdl', 'conf/model.conf', 'graph/HCLr.fst'].every((file) =>
-      fs.existsSync(path.join(models, lang, file))
-    )
+  const models = voiceModelsRoot()
+  const complete = (lang: string) => voiceModelComplete(models, lang)
   if (!complete('it'))
     throw Error(
       voiceModelError(models) ||
@@ -1210,6 +1219,105 @@ function bind() {
   handle('piper-install', async (request) => {
     if (!request || typeof request !== 'object') throw Error('Download Piper non valido.')
     return installPiper(request, (message) => event({ type: 'notice', message }))
+  })
+  handle('voice-model-status', () => voiceModelsStatus(voiceModelsRoot()))
+  handle('voice-model-install', async (lang) => {
+    if (!['it', 'en'].includes(lang)) throw Error('Modello vocale non riconosciuto.')
+    return installVoiceModel(lang, voiceModelsRoot(), (message) =>
+      event({ type: 'firstrun-voice', lang, message })
+    )
+  })
+  handle('firstrun-get', async () => {
+    const hw = await systemStats().catch(() => ({}))
+    const cpu = os.cpus()[0]?.model || 'CPU'
+    return {
+      needed: firstRunForce || (!test && !homePreexisting && !fs.existsSync(file('setup'))),
+      completed: fs.existsSync(file('setup')),
+      hardware: {
+        cpu,
+        cores: os.cpus().length,
+        ramGB: Number((os.totalmem() / 2 ** 30).toFixed(1)),
+        gpuName: hw.gpuName || null,
+        vramGB: hw.gpuName ? Number(hw.vramTotalGB) || null : null
+      },
+      voice: voiceModelsStatus(voiceModelsRoot()),
+      piper: piperStatus(),
+      ollamaInstalled: fs.existsSync(path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Ollama', 'ollama.exe'))
+    }
+  })
+  handle('firstrun-complete', (payload) => {
+    const language = payload?.language === 'en' ? 'en' : 'it'
+    save('setup', {
+      completed: true,
+      at: new Date().toISOString(),
+      language,
+      skipped: payload?.skipped === true
+    })
+    return { completed: true }
+  })
+  handle('firstrun-open-ollama', async () => {
+    await shell.openExternal('https://ollama.com/download/windows')
+    return true
+  })
+  handle('firstrun-pull-model', async (model) => {
+    const allowed = ['qwen2.5:1.5b', 'qwen2.5:3b', 'qwen2.5:7b']
+    if (!allowed.includes(model)) throw Error('Modello non presente nel catalogo gratuito consigliato.')
+    try {
+      await testOllama(localOllama)
+    } catch (e: any) {
+      if (!fs.existsSync(path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Ollama', 'ollama.exe')))
+        throw Error('Ollama non risulta installato. Scaricalo dal sito ufficiale e riprova.')
+      throw Error('Ollama non raggiungibile: ' + (e?.message || e))
+    }
+    const res = await transportFetch(localOllama + '/api/pull', {
+      method: 'POST',
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: model, stream: true }),
+      signal: AbortSignal.timeout(3600000)
+    })
+    if (!res.ok || !res.body) throw Error('Download modello non riuscito (HTTP ' + res.status + ').')
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = '',
+      emitted = 0
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split(/\r?\n/)
+      buffer = lines.pop() || ''
+      for (const line of lines) {
+        if (!line.trim()) continue
+        let row: any
+        try {
+          row = JSON.parse(line)
+        } catch {
+          continue
+        }
+        if (row.error) throw Error(String(row.error).slice(0, 240))
+        if (Date.now() - emitted > 250 || row.status === 'success') {
+          emitted = Date.now()
+          event({
+            type: 'firstrun-pull',
+            model,
+            status: String(row.status || '').slice(0, 120),
+            completed: Number(row.completed) || 0,
+            total: Number(row.total) || 0
+          })
+        }
+      }
+    }
+    const next = await localStatus(true)
+    const match = next.models?.find((m: any) => m.id === model || m.id === model.replace(':latest', ''))
+    if (next.ready && match) {
+      const selected = selectModel(match.provider + ':' + match.id)
+      pref = save('preferenze', { ...pref, localModel: match.provider + ':' + match.id })
+      event({ type: 'engine', ...selected })
+      return { model, engine: selected }
+    }
+    event({ type: 'engine', ...next })
+    return { model, engine: next }
   })
   handle('voce-config', () => publicVoiceConfig(voiceCfg))
   handle('voce-salva', async (draft) => {

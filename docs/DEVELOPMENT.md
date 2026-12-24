@@ -19,7 +19,7 @@ See [security policy](../SECURITY.md) for known limits and private reporting.
 
 ## Checks on a disposable Windows profile
 
-Follow [setup](INSTALL.md) through Electron installation. Keep `IRIS_ISOLATED_BUILD=1` set. Install the Python test dependencies with `python -m pip install -r requirements-ci.txt` and the browser with `python -m playwright install chromium`, then run `npm.cmd run build` and `npm.cmd test`. Require exit code zero and inspect counts and skips. The audited 3.1.1 snapshot passed **243/243** Node tests. Use synthetic data and avoid live scripts or UI benchmarks on personal profiles.
+Follow [setup](INSTALL.md) through Electron installation. Keep `IRIS_ISOLATED_BUILD=1` set. Install the Python test dependencies with `python -m pip install -r requirements-ci.txt` and the browser with `python -m playwright install chromium`, then run `npm.cmd run build` and `npm.cmd test`. Require exit code zero and inspect counts and skips. The audited 3.2.0 snapshot passed **243/243** Node tests. Use synthetic data and avoid live scripts or UI benchmarks on personal profiles.
 
 For manual E2E use Python 3.11 with Playwright, a graphical session, suitable speech resources and a configured test engine. The audited snapshot passed:
 

@@ -6,7 +6,7 @@ Priorità proposte senza date vincolanti. Per ogni voce indica un controllo ripr
 
 1. **Linea pubblica dei sorgenti.** Mantieni verificati attribuzione del copyright e diritti di ridistribuzione, tieni fuori dall’albero pubblico registri tecnici sensibili e profili e mantieni verde la CI Windows sul commit `main` pubblico esatto.
 
-2. **Release portatile.** Verifica avvisi e avvio su macchina pulita, prova voce e permessi desktop e registra dimensioni in byte e hash SHA-256 sui file finali. Pubblica un manifest di release legato al commit sorgente e alla data di build e valuta la firma digitale prima di consigliare binari ufficiali. Valuta un installer separato solo dopo prove dedicate di installazione e disinstallazione.
+2. **Installer e release firmate.** L’installer 3.2.0 è pubblicato come non firmato con checksum e manifest; restano da fare prova su macchina virtuale/Windows pulita, riproducibilità controllata, firma digitale e aggiornamento automatico. Verifica avvisi, voce e permessi desktop anche su hardware rappresentativo.
 
 3. **Accoglienza della community.** Migliora la guida al primo avvio, raccogli difficoltà iniziali in entrambe le lingue e riproduci segnalazioni su memoria, accessibilità e prestazioni con dati sintetici.
 

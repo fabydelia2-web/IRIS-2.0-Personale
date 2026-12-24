@@ -2,7 +2,7 @@
 
 [Italiano](CODE-SIGNING.it.md)
 
-**Current status (3.1.1):** IRIS has **no code-signing certificate** and no signed executable or installer. Nothing in this document is a signature or a purchase; it is a technical analysis for a future authorized release process. No certificate has been bought, generated or simulated.
+**Current status (3.2.0):** IRIS has **no code-signing certificate**. The official `IRIS-Setup.exe` installer for release 3.2.0 and the app executable are published **unsigned** (`NotSigned`); the public repository previously contained no official binaries. Nothing in this document is a signature or a purchase; it is a technical analysis for a future signed release process. No certificate has been bought, generated or simulated.
 
 ## What code signing does and does not prove
 
@@ -14,7 +14,7 @@ Windows Authenticode signs a PE file (`.exe`, `.dll`, `.msi` and similar) with a
 
 It does **not** prove that the software is vulnerability-free, bug-free or safe for every use. A valid signature only shows who signed the bytes. SmartScreen reputation, publisher history and user reports are separate signals. IRIS is not claimed to be 100% secure.
 
-For an unsigned source-only release, users rely on the Git commit, tag, release manifest and SHA-256 hashes. For an official binary release, code signing is strongly recommended so users can distinguish the official publisher from an arbitrary rebuild.
+For an unsigned release (such as 3.2.0), users rely on the Git commit, tag, release manifest and SHA-256 hashes. Code signing is strongly recommended for future binary releases so users can distinguish the official publisher from an arbitrary rebuild.
 
 ## Certificate options
 
@@ -108,7 +108,7 @@ Costs are indicative only, vary by CA, country, identity type, subscription term
 
 | Path | Indicative cost | Notes |
 | --- | --- | --- |
-| Unsigned source-only release | €0 for signing | Users verify commit and hashes; no publisher signature; Windows may warn if they build an executable |
+| Unsigned release (sources or 3.2.0 installer) | €0 for signing | Users verify commit and hashes; no publisher signature; Windows SmartScreen may warn |
 | Self-signed certificate | €0 | Not trusted publicly; development/testing only |
 | OV code-signing certificate | Generally hundreds of euros per year | Plus possible hardware token/cloud HSM costs; identity validation required |
 | EV code-signing certificate | Generally more than OV, often several hundred euros per year | Stricter validation and key protection; reputation benefits are not guaranteed |
@@ -118,7 +118,7 @@ Costs are indicative only, vary by CA, country, identity type, subscription term
 
 **Recommendation for a single maintainer:**
 
-1. Keep the first release source-only with a clear commit/tag, release notes and SHA-256 hashes of any attached source archive. Do not ship an unsigned binary as an "official" release.
-2. Before distributing official Windows binaries, choose a cloud-managed signing service if the owner/identity is eligible and CI signing is preferred; otherwise obtain an OV certificate with hardware/HSM key protection (EV optional based on cost/benefit).
-3. Integrate signing into the protected release workflow from [build verification](BUILD-VERIFICATION.md), add the signer identity to the manifest and teach users the verification command above.
+1. Release 3.2.0 is explicitly published as **unsigned**, with manifest, checksums, commit verification and documented SmartScreen warning. Anyone distributing or promoting it must state that it is unsigned.
+2. Before a future signed release, choose a cloud-managed signing service if the owner/identity is eligible and CI signing is preferred; otherwise obtain an OV certificate with hardware/HSM key protection (EV optional based on cost/benefit). No purchase was made for 3.2.0.
+3. Integrate signing into the protected release workflow from [build verification](BUILD-VERIFICATION.md), sign the app executable first and then the installer, add the signer identity to the manifest and teach users the verification command above.
 4. Always publish the exact signature status: `signed` with subject and timestamp, or `unsigned`. Never describe a test/self-signed file as signed for users.

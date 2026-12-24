@@ -1,0 +1,134 @@
+name: Windows installer / Installer Windows
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      IRIS_ISOLATED_BUILD: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.2.0'
+      - name: Verify tag and version / Verifica tag e versione
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ('${{ github.ref_type }}' -eq 'tag' -and '${{ github.ref_name }}' -ne "v$v") {
+            throw "Tag '${{ github.ref_name }}' does not match package version v$v"
+          }
+          if (-not (Select-String -Path README.md,README.it.md -Pattern ([regex]::Escape($v)) -Quiet)) {
+            throw "Version $v missing from README"
+          }
+          git rev-parse HEAD
+          git status --porcelain
+      - run: python .github/check.py
+      - run: npm.cmd audit --audit-level=moderate
+      - run: npm.cmd ci
+      - run: node node_modules/electron/install.js
+      - run: npm.cmd run build
+      - run: npm.cmd test
+      - run: node scripts/runtime.cjs
+      - run: node scripts/pack.cjs
+      - name: Install Inno Setup 6.7.4 / Installa Inno Setup 6.7.4
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe'
+          $dest = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
+          Invoke-WebRequest -Uri $url -OutFile $dest
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $dest).Hash.ToLowerInvariant()
+          if ($hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') {
+            throw "Unexpected Inno Setup hash: $hash"
+          }
+          $setup = Start-Process -FilePath $dest -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /SP-' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Inno Setup installation failed: $($setup.ExitCode)" }
+      - name: Build installer and manifest / Crea installer e manifest
+        shell: pwsh
+        run: |
+          $env:IRIS_NPM_AUDIT = '0 known vulnerabilities (npm audit --audit-level=moderate)'
+          node scripts/installer.cjs
+          node scripts/release-manifest.cjs
+          $expected = (Get-Content release/SHA256SUMS.txt -Raw).Split(' ')[0].ToLowerInvariant()
+          $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath release/IRIS-Setup.exe).Hash.ToLowerInvariant()
+          if ($expected -ne $actual) { throw 'SHA256SUMS mismatch' }
+          $sig = Get-AuthenticodeSignature -LiteralPath release/IRIS-Setup.exe
+          Write-Output "Installer signature status: $($sig.Status)"
+          if ($sig.Status -eq 'NotSigned') {
+            Write-Output 'Unsigned installer published explicitly as unsigned.'
+          } elseif ($sig.Status -ne 'Valid') {
+            throw "Unexpected Authenticode status: $($sig.Status)"
+          }
+      - name: Test silent install and uninstall / Prova installazione e disinstallazione
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $setup = (Resolve-Path 'release/IRIS-Setup.exe').Path
+          $dir = Join-Path $env:RUNNER_TEMP 'IRIS Setup Test\IRIS Personale'
+          $argLine = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dir`""
+          $p = Start-Process -FilePath $setup -ArgumentList $argLine -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install failed: $($p.ExitCode)" }
+          $exe = Join-Path $dir 'IRIS 2.0 Personale.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw 'Installed executable missing' }
+          if ((Get-Item -LiteralPath $exe).VersionInfo.FileVersion -ne "$v.0") { throw 'Installed version mismatch' }
+          if (-not (Test-Path -LiteralPath (Join-Path $dir 'unins000.exe'))) { throw 'Uninstaller missing' }
+          $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'IRIS 2.0 Personale.lnk'
+          $start = Join-Path ([Environment]::GetFolderPath('Programs')) 'IRIS 2.0 Personale'
+          if (-not (Test-Path -LiteralPath $desktop)) { throw 'Desktop shortcut missing' }
+          if (-not (Test-Path -LiteralPath (Join-Path $start 'IRIS 2.0 Personale.lnk'))) { throw 'Start Menu shortcut missing' }
+          $profile = Join-Path $env:APPDATA 'IRIS 2.0 Personale'
+          $profileExisted = Test-Path -LiteralPath $profile
+          New-Item -ItemType Directory -Path $profile -Force | Out-Null
+          $marker = Join-Path $profile 'ci-uninstall-marker.txt'
+          Set-Content -LiteralPath $marker -Value 'keep' -Encoding utf8
+          $un = Join-Path $dir 'unins000.exe'
+          $u = Start-Process -FilePath $un -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Uninstall failed: $($u.ExitCode)" }
+          if ((Test-Path -LiteralPath $exe) -or (Test-Path -LiteralPath $desktop) -or (Test-Path -LiteralPath $start)) {
+            throw 'Uninstall left application files or shortcuts behind'
+          }
+          if (-not (Test-Path -LiteralPath $marker)) { throw 'Uninstall deleted profile data' }
+          Remove-Item -LiteralPath $marker -Force
+          if (-not $profileExisted -and -not (Get-ChildItem -LiteralPath $profile -Force)) {
+            Remove-Item -LiteralPath $profile -Force
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IRIS-Setup-${{ github.ref_name }}-${{ github.run_number }}
+          path: |
+            release/IRIS-Setup.exe
+            release/SHA256SUMS.txt
+            release/release-manifest.json
+          if-no-files-found: error
+      - name: Publish GitHub Release assets / Pubblica asset release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $tag = '${{ github.ref_name }}'
+          $repo = $env:GITHUB_REPOSITORY
+          $v = $tag.TrimStart('v')
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -ne 0) {
+            $notes = "IRIS 2.0 Personale $v - installer Windows 10/11 x64 non firmato. Vedi docs/RELEASE.md e SHA256SUMS.txt. / Unsigned Windows 10/11 x64 installer. See docs/RELEASE.md and SHA256SUMS.txt."
+            gh release create $tag --repo $repo --verify-tag --title "IRIS 2.0 Personale $v" --notes $notes
+            if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
+          }
+          gh release upload $tag release/IRIS-Setup.exe release/SHA256SUMS.txt release/release-manifest.json --repo $repo --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }
+          gh release view $tag --repo $repo --json url,tagName,assets

@@ -58,6 +58,7 @@ import { Extensions, Development } from './Advanced'
 import Sphere from './components/Sphere'
 import { modes } from './Brains'
 import { Providers } from './Providers'
+import { FirstRun } from './FirstRun'
 import { Network } from 'lucide-react'
 import {Studio,useStudio,liveFrame} from './Studio'
 import './theme.css'
@@ -1586,6 +1587,7 @@ function App() {
           </div>
         </div>
       )}
+      <FirstRun />
     </div>
   )
 }

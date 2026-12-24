@@ -4,15 +4,23 @@
 
 ### Is there an installer or a download?
 
-No installer, signed binary or official executable is available for 3.1.1. The official [v3.1.1 source release](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) publishes a source archive, `release-manifest.json` and `SHA256SUMS.txt`. Build from source with [the guide](INSTALL.md). Unverified local executables or old ZIPs are not release assets. Only files on the canonical repository's Releases page with a matching manifest are official; see [official distributions and download verification](DISTRIBUTION.md).
+Yes. For version **3.2.0** download **[IRIS-Setup.exe](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/download/v3.2.0/IRIS-Setup.exe)** from the [v3.2.0 release page](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.2.0). It is a Windows 10/11 x64 installer that bundles the app and the required Python runtime: no Node.js, Python, Git or terminal is needed. Always verify size and SHA-256 against `SHA256SUMS.txt` and the instructions in [official distributions and download verification](DISTRIBUTION.md). The previous v3.1.1 release remains source-only; to build from source see [installation](INSTALL.md).
 
 ### How do I know a build is official?
 
-Check the repository owner, release page, tag/commit, version, release manifest and SHA-256 of the downloaded file; if signed, check the Authenticode signer identity. Forks and modified builds are independent and must be labeled as unofficial. For 3.1.1 the official release is source-only; no official binary exists. See [official distributions](DISTRIBUTION.md).
+Check the repository owner, release page, tag/commit, version, release manifest (`release-manifest.json`) and SHA-256 of the downloaded file. For 3.2.0 the installer is **unsigned**: Windows reports `NotSigned`/"unknown publisher", which is expected. Forks and modified builds are independent and must be labeled unofficial. Only files on the canonical repository's Releases page are official; see [official distributions](DISTRIBUTION.md).
 
-### Why does Windows show a warning for a local build?
+### Why does Windows show a warning for the installer or a local build?
 
-A locally packaged executable has no trusted code-signing certificate, so Windows may show "unknown publisher" or SmartScreen warnings. That is expected; do not disable Defender, SmartScreen or UAC. Verify the source/hash and see [code signing](CODE-SIGNING.md).
+An executable without a trusted code-signing certificate shows "unknown publisher" and may trigger SmartScreen. The 3.2.0 installer is published without a certificate (no purchase was made). That is expected; do not disable Defender, SmartScreen or UAC. Verify the SHA-256 hash, size and origin from the canonical Releases page and see [code signing](CODE-SIGNING.md).
+
+### Can I update or uninstall without losing data?
+
+Yes. Run the new `IRIS-Setup.exe` over the installed version: application files are replaced and `%APPDATA%\IRIS 2.0 Personale` (memory, notes, configuration, protected keys, preferences) is untouched, as are downloaded speech models and voices. The uninstaller removes the app, shortcuts and Windows registry entry but does not delete the profile. There is no automatic background updater: download new versions from the Releases page. See [installation](INSTALL.md).
+
+### What is needed for first run and which models are downloaded?
+
+The first-run wizard (Italian/English) shows CPU, RAM and GPU and offers optional downloads: Italian and English Vosk speech models (Apache-2.0, about 50 and 41 MB, SHA-256 verified) and the Piper Paola voice (about 64 MB). Ollama is not bundled; if it is already installed, the wizard can download a free Qwen2.5 model (`qwen2.5:1.5b`, `3b` or `7b`). No paid model or model with incompatible license is downloaded. Weights are not included in the setup: these downloads require Internet access. You can skip the wizard and configure everything later.
 
 ### Is IRIS 100% secure?
 
@@ -28,7 +36,7 @@ Yes. The [MIT License](../LICENSE) lets you study, modify, fork, rewrite and dis
 
 ### Can I use English?
 
-The interface is Italian. Reply languages depend on your model. Speech depends on installed language resources. Documentation and issue reports are welcome in English and Italian.
+The installer and first-run wizard let you choose Italian or English; the application interface is Italian. Reply languages depend on your model. Speech depends on installed language resources (Vosk and Piper voice). Documentation and issue reports are welcome in English and Italian.
 
 ### Must I pay or share a key?
 
@@ -48,4 +56,4 @@ Check the target window or file before retrying. Some launchers expose a window 
 
 ### Where can I find known limitations?
 
-Read the [release notes](RELEASE.md) and the limits summarized in [SECURITY.md](../SECURITY.md). Optional speech/model components must be supplied locally and most live/provider checks require your own credentials and network.
+Read the [release notes](RELEASE.md), [known security issues](KNOWN-VULNERABILITIES.md) and the limits summarized in [SECURITY.md](../SECURITY.md). The 3.2.0 installer is unsigned and there is no automatic updater yet; optional speech/model components require network access or local configuration, and most live/provider checks require your own credentials.

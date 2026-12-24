@@ -2,9 +2,9 @@
 
 [English](BUILD-VERIFICATION.md)
 
-Questa guida spiega come la community può ricompilare IRIS 2.0 Personale, quali controlli sono già automatici e cosa manca prima di considerare verificabili le release binarie. È documentazione e proposta tecnica; non crea installer o release.
+Questa guida spiega come la community può ricompilare IRIS 2.0 Personale, quali controlli sono automatici e come viene costruito l’installer ufficiale.
 
-**Stato attuale (3.1.1):** pubblicata il 24 dicembre 2026 come release di soli sorgenti sul [repository canonico](https://github.com/fabydelia2-web/IRIS-2.0-Personale). La release include archivio sorgenti, `release-manifest.json` e `SHA256SUMS.txt`; non esiste alcun binario ufficiale. Il workflow Windows in `.github/workflows/windows.yml` verifica albero sorgente e pacchetto su un runner pulito per push su `main` e pull request. Non firma ancora binari, non pubblica release, non carica un manifest di hash e non genera attestazioni di provenienza.
+**Stato attuale (3.2.0):** pubblicata il 24 dicembre 2026 sul [repository canonico](https://github.com/fabydelia2-web/IRIS-2.0-Personale) con installer Windows ufficiale **non firmato** `IRIS-Setup.exe`, `release-manifest.json`, `SHA256SUMS.txt` e archivio sorgenti. La precedente release 3.1.1 resta di soli sorgenti. Il workflow `.github/workflows/windows.yml` verifica albero sorgente e pacchetto su un runner pulito per push su `main` e pull request. Il workflow `.github/workflows/installer.yml`, attivato da tag `v*` o manualmente, costruisce e pubblica l’installer per le release future con manifest e checksum; non firma ancora i binari e non genera attestazioni di provenienza.
 
 ## Catena di fiducia di una release
 
@@ -40,17 +40,20 @@ Ogni nota di rilascio e manifest deve contenere SHA completo del commit, tag, ve
   - `npm.cmd test` (243 test Node nell’istantanea verificata);
   - `node scripts/pack.cjs`;
   - un controllo post-pacchetto che la versione file dell’eseguibile corrisponda a `package.json` e che `dist/main.cjs`, `dist/preload.cjs` e `dist/app.js` coincidano con le copie in `release/IRIS Personale <version>`.
-- `scripts/build.cjs` compila processo main, preload e renderer con `esbuild` **0.28.2**, copia asset e script bridge Python e non minifica i bundle Node. `scripts/pack.cjs` costruisce una cartella portatile dal runtime Electron **45.8.2** installato localmente e riscrive icona e versione dell’eseguibile con `resedit` **3.1.1**.
+- `scripts/build.cjs` compila processo main, preload e renderer con `esbuild` **0.28.2**, copia asset e script bridge Python e non minifica i bundle Node. `scripts/pack.cjs` costruisce una cartella portatile dal runtime Electron **45.8.2** installato localmente, riscrive icona e versione dell’eseguibile con `resedit` **3.1.1** e include il runtime Python incorporato.
+- `scripts/runtime.cjs` costruisce `build/python-runtime` da Python embedded **3.11.9** (URL e SHA-256 bloccati: `009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b`) e dalle dipendenze bloccate in `requirements-runtime.txt`; produce `THIRD_PARTY_LICENSES.txt` e la cartella `LICENSES`, poiché `pack.cjs` copia il runtime in `resources/python` e l’inventario in `Licenze/Python-runtime.txt`.
+- `installer/IRIS-Setup.iss` e `scripts/installer.cjs` compilano l’installer per utente Windows 10/11 x64 con Inno Setup **6.7.4**, verificano la presenza di app e runtime Python e generano `release/IRIS-Setup.exe` più `SHA256SUMS.txt`. `scripts/release-manifest.cjs` genera `release-manifest.json` sugli asset finali. L’installer non è firmato.
+- `.github/workflows/installer.yml` esegue su tag `v*` o `workflow_dispatch`: controlli, build, runtime Python, pacchetto, download verificato di Inno Setup 6.7.4, compilazione installer, prova di installazione/disinstallazione silenziosa, generazione manifest, upload artifact e pubblicazione degli asset sulla release del tag. Non tocca release esistenti di altri tag.
 - `scripts/archive.py` può creare ZIP locali di sorgenti e versione portatile più `SHA256SUMS.txt`; `scripts/export_full_source.py` crea un export locale dei sorgenti. Sono utilità di sviluppo, non una pipeline di release GitHub; `export_full_source.py` scrive anche in Documenti/Desktop dell’utente e non va usato senza adattamenti come strumento ufficiale di pubblicazione.
 - Dependabot è configurato per aggiornamenti settimanali di npm e GitHub Actions (`.github/dependabot.yml`).
 
 ### Lacune note della pipeline attuale
 
-- Il workflow non crea manifest di release, non carica allegati, non firma eseguibili e non registra provenienza GitHub della build.
-- `scripts/pack.cjs` copia `models/` e `gateway/FreeLLMAPI-0.16.79/` automaticamente **se quelle cartelle esistono nella cartella di build**. Una build ufficiale deve partire da checkout pulito senza modelli o gateway locali, oppure decidere esplicitamente di includere componenti bloccati, revisionati, con hash, licenze e avvisi propri.
-- Il workflow gira su `main` e sulle pull request; controlla l’esecuzione Actions per il commit con tag. L’archivio sorgenti e il manifest della 3.1.1 sono stati generati dal commit con tag e verificati prima della pubblicazione.
-- Il pacchetto non è dimostrato riproducibile byte per byte. Vedi la valutazione sotto.
-- Attualmente non esiste un certificato di firma del codice (vedi [firma digitale](CODE-SIGNING.it.md)).
+- L’installer e l’eseguibile non sono firmati: non esiste un certificato di firma del codice (vedi [firma digitale](CODE-SIGNING.it.md)). Il workflow non registra attestazioni di provenienza GitHub.
+- `scripts/pack.cjs` copia `models/` e `gateway/FreeLLMAPI-0.16.79/` automaticamente **se quelle cartelle esistono nella cartella di build** in modalità non pacchettizzata; l’app pacchettizzata ignora `models/` locale e scarica i modelli Vosk nel profilo. Una build ufficiale deve comunque partire da checkout pulito senza modelli o gateway locali, oppure includere esplicitamente componenti bloccati con hash, licenze e avvisi.
+- Il workflow `windows.yml` gira su `main` e pull request; `installer.yml` gira sui tag. La release 3.2.0 è stata costruita e verificata localmente sulla copia pubblica e pubblicata dal manutentore; il workflow installer è pronto per le release future.
+- L’installer non è dimostrato riproducibile byte per byte (timestamp, compressione LZMA2, runtime Electron, wheel Python). Vedi la valutazione sotto.
+- La prova su macchina virtuale/Windows pulita non è stata eseguita per la 3.2.0; sono stati usati percorso e profilo di test dedicati sulla macchina di build. Le future release dovrebbero aggiungere una prova su runner pulito o VM.
 
 ## Ricompilare e verificare dai sorgenti
 
@@ -76,11 +79,11 @@ Requisiti:
 - `git rev-parse HEAD` deve coincidere con il commit del manifest di release.
 - `git status --porcelain` deve essere vuoto.
 - `npm.cmd ci` deve terminare con codice 0; sostituisce `node_modules` in base al lockfile.
-- `npm.cmd test` deve riportare tutti i test superati e nessuno skip inatteso. L’istantanea 3.1.1 verificata ha riportato **243/243** superati.
+- `npm.cmd test` deve riportare tutti i test superati e nessuno skip inatteso. L’istantanea 3.2.0 verificata ha riportato **243/243** superati.
 - Confronta gli eventuali hash pubblicati di `dist/main.cjs`, `dist/preload.cjs` e `dist/app.js` con la tua build locale quando l’ambiente coincide. Se i byte differiscono, confronta la toolchain e segnala la differenza; non dare per scontata la piena riproducibilità finché non è provata.
 - I controlli facoltativi sono elencati in [sviluppo](DEVELOPMENT.it.md). Ollama, modelli, microfono, risorse Vosk/Piper o GPU assenti significano copertura bloccata, non esito superato.
 
-Per verificare localmente il pacchetto portatile:
+Per verificare localmente il pacchetto portatile e, se hai Python 3.11 e Inno Setup 6.7.4, ricostruire l’installer:
 
 ```powershell
 node scripts/pack.cjs
@@ -91,9 +94,16 @@ foreach ($file in 'main.cjs','preload.cjs','app.js') {
   $b = (Get-FileHash "$dir/resources/app/dist/$file").Hash
   if ($a -ne $b) { throw "Hash diverso: $file" }
 }
+# Solo per ricreare il setup: richiede Inno Setup 6.7.4
+node scripts/runtime.cjs
+node scripts/pack.cjs
+$env:IRIS_OFFICIAL = '1'
+node scripts/installer.cjs
+node scripts/release-manifest.cjs
+Get-FileHash -Algorithm SHA256 -LiteralPath .\release\IRIS-Setup.exe
 ```
 
-Creare una cartella portatile locale è consentito per prove, ma non è un binario ufficiale di release finché non proviene dal processo verificato del repository canonico e coincide con il suo manifest.
+La cartella portatile locale è per prove; l’installer è ufficiale solo se pubblicato dalla pagina Releases del repository canonico e coincide con manifest e checksum. Il runtime Python può essere riutilizzato se `build/python-runtime/.runtime-ready` esiste; usa `node scripts/runtime.cjs --force` per ricrearlo.
 
 ## Build riproducibili: valutazione attuale
 
@@ -106,11 +116,12 @@ Creare una cartella portatile locale è consentito per prove, ma non è un binar
 
 **Fonti di variazione non ancora controllate**
 
-- `node_modules/electron/install.js` scarica un runtime Electron binario da un host esterno. I suoi byte esatti dipendono dalla release e dall’artefatto di download; l’hash del runtime usato va registrato nel manifest di release.
+- `node_modules/electron/install.js` scarica un runtime Electron binario da un host esterno. I suoi byte esatti dipendono dalla release e dall’artefatto di download; l’hash del runtime usato andrebbe registrato nel manifest di release.
 - `scripts/pack.cjs` riscrive le risorse dell’eseguibile Electron (icona e metadati di versione) con `resedit`. Timestamp PE, ordine delle risorse e comportamento dello strumento vanno verificati prima di dichiarare pacchetti identici byte per byte.
-- La creazione ZIP in `scripts/archive.py` e `scripts/export_full_source.py` eredita date di modifica del filesystem, ordine dei file e dettagli di compressione della piattaforma. Lo stesso albero sorgente può produrre ZIP con byte diversi in esecuzioni o macchine diverse.
-- Cartelle opzionali locali (`models/`, `gateway/FreeLLMAPI-0.16.79/`) possono cambiare il contenuto del pacchetto se presenti durante `pack.cjs`.
-- Fine riga del checkout Windows (`core.autocrlf`), versioni Node/npm diverse dalla CI e cache Electron locali possono influire sui byte di output.
+- `scripts/runtime.cjs` scarica Python embedded (hash bloccato) e wheel Python da PyPI: le wheel sono bloccate per versione ma possono includere timestamp o metadati non deterministici. `scripts/installer.cjs` usa Inno Setup/LZMA2, che può produrre byte diversi tra versioni o ambienti.
+- La creazione ZIP in `scripts/archive.py` e `scripts/export_full_source.py` eredita date di modifica del filesystem, ordine dei file e dettagli di compressione della piattaforma.
+- Cartelle opzionali locali (`models/`, `gateway/FreeLLMAPI-0.16.79/`) possono cambiare il contenuto del pacchetto se presenti durante `pack.cjs` in modalità non isolata.
+- Fine riga del checkout Windows (`core.autocrlf`), versioni Node/npm/Python diverse dalla CI e cache locali possono influire sui byte di output.
 
 **Conclusione:** le build dai sorgenti sono tracciabili tramite commit e lockfile e la CI può verificare la coerenza funzionale, ma **la riproducibilità byte per byte del pacchetto non è ancora garantita**. Non pubblicizzare le “build riproducibili” come proprietà completata. Verificala con doppie build controllate prima di affermarlo.
 
@@ -122,28 +133,27 @@ Creare una cartella portatile locale è consentito per prove, ma non è un binar
 4. Richiedi che la build di release giri senza `models/` o `gateway/` locali, salvo inclusione esplicita con versione bloccata e manifest.
 5. Pubblica un registro di provenienza con gli hash di tutto ciò che differisce ancora.
 
-## Pipeline proposta per le release ufficiali
+## Pipeline delle release ufficiali
 
-Questa è una proposta per una futura modifica autorizzata; non è implementata e non crea ora alcuna release.
+Il workflow `.github/workflows/installer.yml` implementa la pipeline per le release future con tag `vX.Y.Z` o `workflow_dispatch`. Non modifica release di tag precedenti e non parte da pull request.
 
-1. **Avvio:** tag protetto `vX.Y.Z` o `workflow_dispatch` con approvazione manuale sul repository canonico. Solo i manutentori con permesso di release possono eseguirlo; nessun job di release su pull request da fork.
-2. **Controlli preliminari:** verifica che il tag punti al commit atteso, albero pulito, versione coerente in `package.json`/`CHANGELOG.md`/note di rilascio e file di licenza/avvisi corrispondenti.
-3. **Build e test:** checkout pulito, `npm ci`, `npm audit`, installazione Electron, build, test Node e verifiche E2E/smoke documentate; registra versioni degli strumenti e timestamp UTC.
-4. **Firma:** se esiste un certificato, firma eseguibili Windows finali e installer con SHA-256 e marca temporale RFC 3161 usando una chiave protetta (vedi [firma digitale](CODE-SIGNING.it.md)).
-5. **Pacchetto:** crea gli archivi finali in ambiente pulito; assicurati che non contengano profili personali, log, modelli locali o binari non approvati. Firma gli eseguibili prima di creare lo ZIP.
-6. **Manifest:** calcola dimensione in byte e SHA-256 sugli esatti file finali; genera `release-manifest.json` e `SHA256SUMS.txt` con commit, tag, versione, date di build/pubblicazione, esecuzione workflow, ambiente, changelog e provenienza.
-7. **Attestazione/provenienza (facoltativa dove supportata):** usa GitHub Artifact Attestations o un registro di provenienza firmato equivalente legato all’identità del workflow; registra l’identificativo nel manifest.
-8. **Release bozza:** carica file, manifest e note in una bozza; riscaricali da GitHub in una cartella pulita e ricalcola gli hash. Pubblica solo dopo approvazione del proprietario, con protezione di release immutabile se disponibile.
-9. **Minimo privilegio:** `contents: read` per i job di verifica; ambiente di release con permessi separati e approvazione manuale per firma/pubblicazione; nessun segreto di firma a lunga durata nei workflow ordinari delle pull request.
-
-La checklist di pubblicazione in [PUBLISH.it.md](PUBLISH.it.md) andrà aggiornata quando questa pipeline sarà autorizzata e realizzata.
+1. **Avvio:** push di un tag `v*` o `workflow_dispatch` sul repository canonico; `permissions: contents: write` è limitato al job di release. Le action sono bloccate a SHA completi.
+2. **Controlli preliminari:** verifica che il tag esista, che `v` + versione in `package.json` coincida con il tag e che `CHANGELOG.md`, README e note di rilascio riportino la versione; esegue `python .github/check.py`, `npm audit` e la suite Node.
+3. **Build e runtime:** `npm ci`, installazione Electron, build, test, `node scripts/runtime.cjs` (Python embedded con hash bloccato e `requirements-runtime.txt`), `node scripts/pack.cjs`.
+4. **Installer:** scarica Inno Setup 6.7.4 dall’URL ufficiale, verifica SHA-256 `a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c`, installa in modalità current-user e compila con `node scripts/installer.cjs`.
+5. **Firma:** assente per la 3.2.0. Se in futuro esiste un certificato, firmare l’eseguibile app e poi l’installer prima di calcolare gli hash (vedi [firma digitale](CODE-SIGNING.it.md)).
+6. **Verifica installer:** installazione silenziosa in un percorso con spazi, controllo versione file `3.2.0.0`, collegamenti, avvio di prova e disinstallazione; verifica `Get-AuthenticodeSignature` e che il profilo dati non venga rimosso.
+7. **Manifest e checksum:** `node scripts/release-manifest.cjs` calcola dimensione e SHA-256 sugli asset finali e genera `release-manifest.json`; `SHA256SUMS.txt` è già prodotto da `installer.cjs`.
+8. **Pubblicazione:** carica `IRIS-Setup.exe`, `SHA256SUMS.txt` e `release-manifest.json` sulla release del tag (creandola se manca); riscarica gli asset e ricalcola gli hash come controllo post-pubblicazione. Per la 3.2.0 la pubblicazione è stata eseguita dal manutentore dopo le verifiche locali documentate in [note di rilascio](RELEASE.it.md).
+9. **Minimo privilegio:** `contents: read` per i job di verifica; nessun segreto di firma nei workflow delle pull request. Eventuali attestazioni di provenienza GitHub restano da aggiungere.
 
 ## Dipendenze, licenze e componenti esterni
 
 - Ogni pacchetto npm incluso proviene dall’albero del lockfile con verifica di integrità; `docs/dependencies.csv` e [LICENSES.it.md](LICENSES.it.md) documentano versioni e licenze.
-- Il repository sorgente non contiene runtime Electron, pesi di modelli, modelli Vosk, runtime/voci Piper, FreeLLMAPI né DLL native da cartelle locali. I componenti opzionali scaricati separatamente sono fuori dal commit sorgente e devono essere verificati dall’utente dalle fonti originali.
-- Se un pacchetto ufficiale includerà un componente opzionale, versione esatta, URL sorgente, SHA-256 e licenza/avvisi dovranno essere aggiunti al manifest e alla revisione di release. Non includere modelli o cartelle gateway locali dello sviluppatore.
-- `scripts/pack.cjs` copia i testi di licenza delle dipendenze nella build portatile; la revisione di release deve confermare che Electron/Chromium, Koffi, librerie native Vosk, unpdf/PDF.js e componenti opzionali abbiano i propri avvisi nel pacchetto finale.
+- L’installer include il runtime Python 3.11.9 incorporato con le dipendenze bloccate in `requirements-runtime.txt`; `scripts/runtime.cjs` scrive l’inventario e copia i testi di licenza in `Licenze/Python-runtime.txt` e `Licenze/` dell’app installata.
+- Il repository sorgente non contiene runtime Electron, pesi di modelli, modelli Vosk, runtime/voci Piper, FreeLLMAPI né DLL native da cartelle locali. I modelli Vosk e la voce Piper vengono scaricati su richiesta al primo avvio con verifica di dimensione e SHA-256 per Vosk; Ollama resta esterno.
+- Non includere modelli o cartelle gateway locali dello sviluppatore nella build ufficiale. Se un pacchetto ufficiale includerà un componente opzionale, versione esatta, URL sorgente, SHA-256 e licenza/avvisi dovranno essere aggiunti al manifest e alla revisione di release.
+- `scripts/pack.cjs` copia i testi di licenza delle dipendenze nella build portatile; la revisione di release deve confermare che Electron/Chromium, Koffi, librerie native Vosk, unpdf/PDF.js, Python e wheel incluse abbiano i propri avvisi nel pacchetto finale.
 
 ## Checklist del manutentore prima di pubblicare
 

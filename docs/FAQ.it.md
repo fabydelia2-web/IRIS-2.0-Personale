@@ -4,15 +4,23 @@
 
 ### Esiste un installer o un download?
 
-Per la 3.1.1 non sono disponibili installer, binari firmati o eseguibili ufficiali. La [release dei sorgenti v3.1.1](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) pubblica archivio sorgenti, `release-manifest.json` e `SHA256SUMS.txt`. Compila dai sorgenti con la [guida](INSTALL.it.md). Eseguibili locali o vecchi ZIP non verificati non sono allegati di release. Sono ufficiali solo i file nella pagina Releases del repository canonico con manifest corrispondente; vedi [distribuzioni ufficiali e verifica download](DISTRIBUTION.it.md).
+Sì. Per la versione **3.2.0** scarica **[IRIS-Setup.exe](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/download/v3.2.0/IRIS-Setup.exe)** dalla [pagina release v3.2.0](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.2.0). È un installer Windows 10/11 x64 che include l’app e il runtime Python necessario: non servono Node.js, Python, Git o terminale. Verifica sempre dimensione e SHA-256 con `SHA256SUMS.txt` e le istruzioni in [distribuzioni ufficiali e verifica download](DISTRIBUTION.it.md). La release precedente v3.1.1 resta di soli sorgenti; per compilare dai sorgenti vedi [installazione](INSTALL.it.md).
 
 ### Come riconosco una build ufficiale?
 
-Controlla proprietario del repository, pagina Releases, tag/commit, versione, manifest di release e SHA-256 del file scaricato; se firmata, verifica l’identità del firmatario Authenticode. Fork e build modificate sono indipendenti e devono dichiararsi non ufficiali. Per la 3.1.1 la release ufficiale è di soli sorgenti; non esiste alcun binario ufficiale. Vedi [distribuzioni ufficiali](DISTRIBUTION.it.md).
+Controlla proprietario del repository, pagina Releases, tag/commit, versione, manifest di release (`release-manifest.json`) e SHA-256 del file scaricato. Per la 3.2.0 l’installer è **non firmato**: Windows mostrerà `NotSigned`/“editore sconosciuto” ed è atteso. Fork e build modificate sono indipendenti e devono dichiararsi non ufficiali. Sono ufficiali solo i file nella pagina Releases del repository canonico; vedi [distribuzioni ufficiali](DISTRIBUTION.it.md).
 
-### Perché Windows mostra un avviso per una build locale?
+### Perché Windows mostra un avviso per l’installer o una build locale?
 
-Un eseguibile compilato localmente non ha un certificato di firma affidabile, quindi Windows può mostrare “editore sconosciuto” o avvisi SmartScreen. È atteso; non disattivare Defender, SmartScreen o UAC. Verifica sorgente/hash e vedi [firma digitale](CODE-SIGNING.it.md).
+Un eseguibile senza un certificato di firma del codice affidabile mostra “editore sconosciuto” e può attivare SmartScreen. L’installer 3.2.0 è pubblicato senza certificato (nessun acquisto è stato effettuato). È atteso; non disattivare Defender, SmartScreen o UAC. Verifica l’hash SHA-256, la dimensione e l’origine dalla pagina Releases canonica e vedi [firma digitale](CODE-SIGNING.it.md).
+
+### Posso aggiornare o disinstallare senza perdere i dati?
+
+Sì. Esegui il nuovo `IRIS-Setup.exe` sopra la versione installata: i file dell’app vengono sostituiti e `%APPDATA%\IRIS 2.0 Personale` (memoria, note, configurazione, chiavi protette, preferenze) resta intatto, così come i modelli vocali e le voci scaricati. Il disinstallatore rimuove app, collegamenti e registro di Windows ma non elimina il profilo dati. Non esiste un aggiornamento automatico in background: scarica le nuove versioni dalla pagina Releases. Vedi [installazione](INSTALL.it.md).
+
+### Cosa serve per il primo avvio e quali modelli vengono scaricati?
+
+La guida al primo avvio (italiano/inglese) mostra CPU, RAM e GPU e propone download opzionali: modelli vocali Vosk italiano e inglese (Apache-2.0, circa 50 e 41 MB, con verifica SHA-256) e voce Piper Paola (circa 64 MB). Ollama non è incluso; se è già installato, la guida può scaricare un modello gratuito Qwen2.5 (`qwen2.5:1.5b`, `3b` o `7b`). Nessun modello a pagamento o con licenza incompatibile viene scaricato. I pesi non sono inclusi nel setup: per questi download serve Internet. Puoi saltare la guida e configurare tutto più tardi.
 
 ### IRIS è sicuro al 100%?
 
@@ -28,7 +36,7 @@ Sì. La [licenza MIT](../LICENSE) ti consente di studiare, modificare, creare fo
 
 ### Posso usare l’inglese?
 
-L’interfaccia è italiana. La lingua delle risposte dipende dal modello. Per la voce contano le risorse linguistiche installate. Documentazione e segnalazioni sono benvenute in inglese e italiano.
+L’installer e la guida al primo avvio permettono di scegliere italiano o inglese; l’interfaccia dell’app è italiana. La lingua delle risposte dipende dal modello. Per la voce contano le risorse linguistiche installate (Vosk e voce Piper). Documentazione e segnalazioni sono benvenute in inglese e italiano.
 
 ### Devo pagare o condividere una chiave?
 
@@ -48,4 +56,4 @@ Controlla la finestra o il file prima di riprovare. Alcuni programmi mostrano la
 
 ### Dove trovo i limiti noti?
 
-Leggi le [note di rilascio](RELEASE.it.md) e i limiti riassunti in [SECURITY.it.md](../SECURITY.it.md). I componenti vocali/modello opzionali vanno forniti localmente e quasi tutte le verifiche live/provider richiedono credenziali e rete proprie.
+Leggi le [note di rilascio](RELEASE.it.md), i [problemi di sicurezza noti](KNOWN-VULNERABILITIES.it.md) e i limiti riassunti in [SECURITY.it.md](../SECURITY.it.md). L’installer 3.2.0 è non firmato e non esiste ancora un aggiornamento automatico; i componenti vocali/modello opzionali richiedono rete o configurazione locale, e quasi tutte le verifiche live/provider richiedono credenziali proprie.

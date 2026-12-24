@@ -1,6 +1,6 @@
 {
   "name": "iris-personale",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "IRIS Personale, assistente desktop in italiano",
   "license": "MIT",
   "private": true,
@@ -9,7 +9,10 @@
     "build": "node scripts/build.cjs",
     "start": "node scripts/build.cjs && electron .",
     "pack": "node scripts/build.cjs && node scripts/pack.cjs",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "runtime": "node scripts/runtime.cjs",
+    "installer": "node scripts/installer.cjs",
+    "manifest": "node scripts/release-manifest.cjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",

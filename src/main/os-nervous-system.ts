@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { runtimeAsset } from './runtime-assets'
 import type { ToolRegistry, ToolParam } from './tools'
 import { registerBrowser } from './headless-browser'
+import { pythonExecutable } from './python-runtime'
 
 export const BRIDGE_IDLE_MS = 60_000
 const workers = new Set<BridgeWorker>()
@@ -16,7 +17,7 @@ class BridgeWorker {
   private error = ''
   constructor(readonly kind: string) {
     const script = runtimeAsset(kind === 'cad' ? 'cad_bridge.py' : 'os_bridge.py')
-    const p = this.child = spawn('python', ['-B', script, '--worker', kind], { windowsHide: true, stdio: 'pipe' })
+    const p = this.child = spawn(pythonExecutable(), ['-B', script, '--worker', kind], { windowsHide: true, stdio: 'pipe' })
     workers.add(this)
     p.on('error', e => this.stop(e))
     p.stdin.on('error', e => this.stop(e))

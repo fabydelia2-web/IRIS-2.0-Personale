@@ -1,3 +1,4 @@
+import { pythonExecutable } from './python-runtime'
 import { desktopAlias, localPath, protectDesktop, SEARCH_ROOT } from './permissions'
 // Real computer-access tools for Windows, registered in the shared ToolRegistry.
 // Each tool performs a concrete operation; risk classification is handled upstream by ToolGateway.
@@ -1475,9 +1476,8 @@ export function registerPcTools(registry: ToolRegistry, options: PcOptions = {})
       let file = powershellExe()
       let argv = ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', utf8 + command]
       if (shell === 'python') {
-        const configured = process.env.IRIS_PYTHON
-        const preferred = 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe'
-        file = configured && fsSync.existsSync(configured) ? configured : fsSync.existsSync(preferred) ? preferred : 'python'
+        const configured = pythonExecutable()
+        file = configured !== 'python' && fsSync.existsSync(configured) ? configured : 'python'
         argv = ['-X', 'utf8', '-c', command]
       } else if (shell === 'cmd') {
         file = process.env.ComSpec || 'cmd.exe'

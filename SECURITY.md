@@ -2,7 +2,7 @@
 
 [Italiano](SECURITY.it.md)
 
-Report suspected unauthorized actions, exposed data, permission failures, unsafe builds and suspicious downloads privately. The current development line is **3.1.1**. No older line has a guaranteed maintenance window.
+Report suspected unauthorized actions, exposed data, permission failures, unsafe builds and suspicious downloads privately. The current line is **3.2.0**. No older line has a guaranteed maintenance window.
 
 IRIS is not claimed to be 100% secure. No software is. Use defense in depth, verify downloads, keep backups and limit access to what you need.
 
@@ -16,7 +16,7 @@ Include the revision, Windows version, affected component, impact, permissions a
 
 ## Downloads and official releases
 
-- Only releases on the [canonical repository's GitHub Releases page](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases), with matching commit/tag and manifest hashes, are official. The [v3.1.1 release](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.1.1) is source-only: no official binary, installer or signed executable exists; build from source using the [Windows guide](docs/INSTALL.md).
+- Only releases on the [canonical repository's GitHub Releases page](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases), with matching commit/tag and manifest hashes, are official. The [v3.2.0 release](https://github.com/fabydelia2-web/IRIS-2.0-Personale/releases/tag/v3.2.0) publishes the official **unsigned** installer `IRIS-Setup.exe` with `SHA256SUMS.txt` and `release-manifest.json`; v3.1.1 remains source-only. Always verify origin and SHA-256 before use; see the [Windows guide](docs/INSTALL.md).
 - Verify SHA-256, byte size, version and—when available—Authenticode signature before running a binary. See [official distributions](docs/DISTRIBUTION.md).
 - Never disable Defender, SmartScreen, UAC or firewall to run IRIS, and never send API keys, profiles or logs to someone offering support privately.
 - A hash or signature proves integrity/publisher identity, not that software is free of bugs or safe for every use.
@@ -39,7 +39,7 @@ IRIS is a desktop application that runs as the signed-in Windows user. Normal us
 - **Microphone, screen and vision:** microphone/voice features need your input and Windows permissions; screen vision/OCR runs locally and sends text to the configured model according to your provider settings. Do not point screen capture at sensitive content.
 - **Desktop control:** opening windows, typing, process/tool actions and PowerShell commands can affect the computer. Risky actions require approval in the main process; some actions are automatic according to the documented permission policy. Review each request and do not enable full autonomy for untrusted work.
 - **Extensions and self-development:** plugins, MCP servers and generated development changes can execute code with your user privileges. They are not an OS sandbox; install only trusted components, review manifests/diffs/logs and keep backups. IRIS does not download and execute remote code automatically.
-- **Source builds:** `npm.cmd ci` and Electron installation download dependencies/runtime and run package install scripts. Build in a clean folder/profile from the reviewed lockfile.
+- **Installer and source builds:** the 3.2.0 installer is per-user, needs no administrator privileges and is unsigned; it contains an embedded Python 3.11.9 runtime. `npm.cmd ci` and Electron installation download dependencies/runtime and run package install scripts. Build in a clean folder/profile from the reviewed lockfile.
 
 ## Known issues
 

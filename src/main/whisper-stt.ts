@@ -112,11 +112,12 @@ export const defaultProcessRunner: ProcessRunner = (file, args, opts) =>
   })
 
 export function defaultPythonExe(): string {
+  if (process.env.IRIS_PYTHON) return process.env.IRIS_PYTHON
   const local = process.env.LOCALAPPDATA || ''
   const preferred = local
     ? path.join(local, 'Programs', 'Python', 'Python311', 'python.exe')
     : ''
-  return process.env.IRIS_PYTHON || preferred || 'python.exe'
+  return preferred || 'python.exe'
 }
 
 export function parseWhisperOutput(stdout: string): { ok: boolean; text?: string; error?: string; model?: string; device?: string } {

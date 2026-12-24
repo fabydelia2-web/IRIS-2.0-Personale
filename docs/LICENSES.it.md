@@ -33,7 +33,7 @@ Sono tutte licenze permissive o che richiedono solo avvisi, compatibili con la d
 
 ## Binari, componenti opzionali e distribuzione
 
-Il repository sorgente non include pesi di modelli, modelli Vosk, runtime/voci Piper, FreeLLMAPI né binari Electron/Chromium. Per distribuire una build portatile verifica e includi gli avvisi per:
+Il repository sorgente non include pesi di modelli, modelli Vosk, runtime/voci Piper, FreeLLMAPI, runtime Python incorporato né binari Electron/Chromium. Per distribuire una build portatile verifica e includi gli avvisi per:
 
 - runtime Electron/Chromium (file di licenza forniti da Electron/Chromium);
 - `unpdf`/PDF.js e componenti inclusi;
@@ -41,5 +41,6 @@ Il repository sorgente non include pesi di modelli, modelli Vosk, runtime/voci P
 - modelli Vosk (Apache-2.0, scaricati separatamente);
 - FreeLLMAPI se incluso come app opzionale separata (MIT, Copyright (c) 2026 Tashfeen Ahmed, v0.16.79);
 - runtime/voci Piper secondo i termini originali.
+- runtime Python incorporato 3.11.9 (PSF License) e wheel elencate in `requirements-runtime.txt`: l’inventario e i testi di licenza sono generati in `Licenze/Python-runtime.txt` e `Licenze/` dal runtime di build, e vengono copiati nell’installer.
 
 I metadati npm non sostituiscono il controllo della distribuzione effettiva per testi di licenza, avvisi ed eventuali obblighi di offerta sorgenti. Questa verifica è documentazione tecnica, non consulenza legale.

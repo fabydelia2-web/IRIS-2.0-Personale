@@ -2,7 +2,7 @@
 
 [English](CODE-SIGNING.md)
 
-**Stato attuale (3.1.1):** IRIS **non ha alcun certificato di firma del codice** né eseguibili o installer firmati. Nulla in questo documento è una firma o un acquisto; è un’analisi tecnica per un futuro processo di release autorizzato. Nessun certificato è stato acquistato, generato o simulato.
+**Stato attuale (3.2.0):** IRIS **non ha alcun certificato di firma del codice**. L’installer ufficiale `IRIS-Setup.exe` della release 3.2.0 e l’eseguibile dell’app sono pubblicati **non firmati** (`NotSigned`); il repository pubblico non conteneva in precedenza binari ufficiali. Nulla in questo documento è una firma o un acquisto; è un’analisi tecnica per un futuro processo di release firmato. Nessun certificato è stato acquistato, generato o simulato.
 
 ## Cosa dimostra e cosa non dimostra la firma
 
@@ -14,7 +14,7 @@ Windows Authenticode firma un file PE (`.exe`, `.dll`, `.msi` e simili) con un c
 
 Non dimostra **che il software sia privo di vulnerabilità o difetti o sicuro per ogni uso**. Una firma valida dice solo chi ha firmato quei byte. Reputazione SmartScreen, storico dell’editore e segnalazioni degli utenti sono segnali separati. IRIS non viene dichiarato sicuro al 100%.
 
-Per una release di soli sorgenti non firmata gli utenti si basano su commit Git, tag, manifest di release e hash SHA-256. Per una release binaria ufficiale la firma del codice è fortemente consigliata, così gli utenti possono distinguere l’editore ufficiale da una ricompilazione arbitraria.
+Per una release non firmata (come la 3.2.0) gli utenti si basano su commit Git, tag, manifest di release e hash SHA-256. La firma del codice è fortemente consigliata per le future release binarie, così gli utenti possono distinguere l’editore ufficiale da una ricompilazione arbitraria.
 
 ## Opzioni di certificato
 
@@ -108,7 +108,7 @@ I costi sono solo indicativi, variano per CA, paese, tipo di identità, durata d
 
 | Percorso | Costo indicativo | Note |
 | --- | --- | --- |
-| Release di soli sorgenti non firmata | 0 € per la firma | Gli utenti verificano commit e hash; nessuna firma dell’editore; Windows può avvisare se compilano un eseguibile |
+| Release non firmata (sorgenti o installer 3.2.0) | 0 € per la firma | Gli utenti verificano commit e hash; nessuna firma dell’editore; Windows può avvisare con SmartScreen |
 | Certificato auto-firmato | 0 € | Non affidabile pubblicamente; solo sviluppo/test |
 | Certificato OV | Generalmente centinaia di euro all’anno | Più eventuali costi di token hardware/cloud HSM; serve validazione identità |
 | Certificato EV | Generalmente più di OV, spesso diverse centinaia di euro all’anno | Validazione e protezione chiave più rigorose; benefici di reputazione non garantiti |
@@ -118,7 +118,7 @@ I costi sono solo indicativi, variano per CA, paese, tipo di identità, durata d
 
 **Consiglio per un singolo manutentore:**
 
-1. Mantieni la prima release di soli sorgenti con commit/tag chiaro, note di rilascio e SHA-256 di eventuali archivi sorgenti allegati. Non distribuire un binario non firmato come release “ufficiale”.
-2. Prima di distribuire binari Windows ufficiali scegli un servizio di firma gestito se il proprietario/l’identità è idoneo e preferisci la firma in CI; altrimenti ottieni un certificato OV con protezione hardware/HSM (EV facoltativo in base a costo/beneficio).
-3. Integra la firma nel workflow di release protetto della [verifica della build](BUILD-VERIFICATION.it.md), aggiungi l’identità del firmatario al manifest e insegna agli utenti il comando di verifica sopra.
+1. La release 3.2.0 è pubblicata esplicitamente come **non firmata** (`unsigned`), con manifest, checksum, verifica del commit e avviso SmartScreen documentato. Chi la distribuisce o la segnala deve dichiararne lo stato non firmato.
+2. Prima di una futura release firmata scegli un servizio di firma gestito se il proprietario/l’identità è idoneo e preferisci la firma in CI; altrimenti ottieni un certificato OV con protezione hardware/HSM (EV facoltativo in base a costo/beneficio). Nessun acquisto è stato effettuato per la 3.2.0.
+3. Integra la firma nel workflow di release protetto della [verifica della build](BUILD-VERIFICATION.it.md), firma prima l’eseguibile app e poi l’installer, aggiungi l’identità del firmatario al manifest e insegna agli utenti il comando di verifica sopra.
 4. Pubblica sempre lo stato esatto della firma: `signed` con soggetto e marca temporale, oppure `unsigned`. Non descrivere mai un file di test/auto-firmato come firmato per gli utenti.
