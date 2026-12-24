@@ -406,8 +406,7 @@ export async function searchFiles(
     try {
       const st = await fs.lstat(file)
       if (st.isSymbolicLink() || !st.isFile()) return false
-      const real = await fs.realpath(file)
-      return path.normalize(real).toLowerCase() === path.normalize(file).toLowerCase() ? real : false
+      return localPath(file, autonomous)
     } catch {
       return false
     }
@@ -561,10 +560,7 @@ export async function searchFiles(
             try {
               const st = await fs.lstat(file)
               if (st.isSymbolicLink() || !st.isFile()) return false
-              const real = await fs.realpath(file)
-              if (path.normalize(real).toLowerCase() !== path.normalize(file).toLowerCase()) return false
-              if (exeQuery && !autonomous && !broadSearch) localPath(file, false)
-              return real
+              return localPath(file, autonomous)
             } catch {
               return false
             }

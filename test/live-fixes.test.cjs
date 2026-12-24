@@ -238,7 +238,7 @@ test('Prompt condiviso: niente «Vuoi procedere?», subito pc_search e pc_open_p
   assert.ok(extras.some((message) => /Giochi/.test(message.content)))
 })
 
-test('Permessi: memoria e apertura eseguibili restano confermati; percorsi non C restano bloccati', () => {
+test('Permessi: memoria e apertura eseguibili restano confermati; lettura non C e percorsi di rete restano bloccati', () => {
   assert.equal(api.assessRequest({ tool: 'memory_manage', args: { action: 'list' } }).risk, 'ordinary')
   assert.equal(api.assessRequest({ tool: 'memory_manage', args: { action: 'add', text: 'blu' } }).risk, 'confirm')
   assert.equal(api.assessRequest({ tool: 'memory_manage', args: { action: 'delete', id: 'x' } }).risk, 'confirm')
@@ -251,7 +251,8 @@ test('Permessi: memoria e apertura eseguibili restano confermati; percorsi non C
     api.assessRequest({ tool: 'pc_open_path', args: { path: 'C:\\IRIS\\documento.txt' } }, { autonomous: true }).risk,
     'ordinary'
   )
-  assert.equal(api.assessRequest({ tool: 'pc_open_path', args: { path: 'D:\\Giochi\\documento.txt' } }).risk, 'blocked')
+  assert.equal(api.assessRequest({ tool: 'pc_open_path', args: { path: '\\\\server\\share\\documento.txt' } }).risk, 'blocked')
+  assert.equal(api.assessRequest({ tool: 'pc_read', args: { path: 'D:\\Giochi\\documento.txt' } }).risk, 'blocked')
 })
 
 test('ToolGateway inoltra userText sia in esecuzione diretta sia dopo approvazione', async () => {
@@ -567,22 +568,15 @@ test('pc_open_path: eseguibili non richiesti bloccati, richiesti confermati, UNC
     'confirm'
   )
 
-  // Simula un'unità D: esistente: pc_open_path può aprire documenti su dischi fissi,
-  // mentre pc_read resta limitato a C:.
-  const native = fs.realpathSync.native
-  fs.realpathSync.native = (p) => path.win32.normalize(String(p))
-  try {
-    assert.equal(
-      api.assessRequest({ tool: 'pc_open_path', args: { path: 'D:\\Documenti\\nota.txt' } }).risk,
-      'ordinary'
-    )
-    assert.equal(
-      api.assessRequest({ tool: 'pc_read', args: { path: 'D:\\Documenti\\nota.txt' } }).risk,
-      'blocked'
-    )
-  } finally {
-    fs.realpathSync.native = native
-  }
+  // pc_open_path può aprire documenti su dischi fissi, mentre pc_read resta limitato a C:.
+  assert.equal(
+    api.assessRequest({ tool: 'pc_open_path', args: { path: 'D:\\Documenti\\nota.txt' } }).risk,
+    'ordinary'
+  )
+  assert.equal(
+    api.assessRequest({ tool: 'pc_read', args: { path: 'D:\\Documenti\\nota.txt' } }).risk,
+    'blocked'
+  )
 })
 
 test('memoria: intenzione esplicita automatica, modifica non richiesta confermata e forget locale', (t) => {

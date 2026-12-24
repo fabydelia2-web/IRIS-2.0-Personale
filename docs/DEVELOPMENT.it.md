@@ -19,7 +19,7 @@ Vedi la [politica di sicurezza](../SECURITY.it.md) per limiti noti e segnalazion
 
 ## Controlli su un profilo Windows temporaneo
 
-Segui la [guida](INSTALL.it.md) fino all’installazione di Electron. Mantieni attiva `IRIS_ISOLATED_BUILD=1`. Esegui `npm.cmd run build`, poi `npm.cmd test`. Richiedi uscita zero e verifica conteggi e test saltati. L’istantanea 3.1.1 verificata ha superato **243/243** test Node. Usa dati sintetici ed evita script live o benchmark UI sui profili personali.
+Segui la [guida](INSTALL.it.md) fino all’installazione di Electron. Mantieni attiva `IRIS_ISOLATED_BUILD=1`. Installa le dipendenze Python dei test con `python -m pip install -r requirements-ci.txt` e il browser con `python -m playwright install chromium`, poi esegui `npm.cmd run build` e `npm.cmd test`. Richiedi uscita zero e verifica conteggi e test saltati. L’istantanea 3.1.1 verificata ha superato **243/243** test Node. Usa dati sintetici ed evita script live o benchmark UI sui profili personali.
 
 Per le prove E2E manuali usa Python 3.11 con Playwright, sessione grafica, risorse vocali compatibili e motore di prova configurato. L’istantanea verificata ha superato:
 

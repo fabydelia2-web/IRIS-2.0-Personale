@@ -1,0 +1,14 @@
+# Python runtime/test dependencies for Windows verification and CI.
+playwright==1.60.0
+watchdog==7.1.1
+psutil==7.2.2
+pywin32==311
+pycaw==20251023
+comtypes==1.4.16
+numpy==2.4.6
+lxml==6.1.1
+trimesh==5.2.6
+pillow==12.2.0
+rapidocr-onnxruntime==1.4.4
+screen-brightness-control==0.27.2
+uiautomation==2.0.29

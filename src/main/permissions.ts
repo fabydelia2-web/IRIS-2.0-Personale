@@ -210,15 +210,15 @@ export function localPath(value: string, autonomous = false, allowFixedDrives = 
   if (allowFixedDrives && fs.existsSync(full) && !isFixedDrive(full[0]))
     throw Error('Usa solo unità fisse locali per aprire percorsi.')
   if (process.platform === 'win32') {
-    let dir = full
-    for (;;) {
+    const root = path.win32.parse(full).root
+    let current = root
+    for (const part of full.slice(root.length).split('\\').filter(Boolean)) {
+      current = path.win32.join(current, part)
       try {
-        const real = fs.realpathSync.native(dir)
-        if (normalizePath(real) !== normalizePath(dir)) throw Error('Usa il percorso reale, senza collegamenti.')
-        break
+        if (fs.lstatSync(current).isSymbolicLink()) throw Error('Usa il percorso reale, senza collegamenti.')
       } catch (e: any) {
-        if (e.code !== 'ENOENT' || dir === path.win32.dirname(dir)) throw e
-        dir = path.win32.dirname(dir)
+        if (e.code === 'ENOENT') break
+        throw e
       }
     }
   }
