@@ -30,7 +30,7 @@ Puoi anche organizzare attività in **Agenda**, provare la voce con risorse comp
 
 Una persona voleva costruire un assistente personale ambizioso. Il punto di partenza è stato [IRIS AI v1.2.3](https://github.com/FlowShift-in/IRIS-AI/tree/v1.2.3), citato in [NOTICE.txt](NOTICE.txt). Con strumenti di IA come supporto a programmazione, sviluppo e analisi, l’autore ha sperimentato idee, imparato dagli errori e migliorato questa edizione un passo alla volta.
 
-Dietro IRIS non c’è un’azienda né un team: passione, curiosità e determinazione hanno sostenuto il progetto. Ora l’obiettivo è aprire lo sviluppo a persone di tutto il mondo. I riscontri e i contributi in italiano e inglese sono benvenuti e partecipare è gratuito.
+Dietro IRIS non c’è un’azienda né un team: passione, curiosità e determinazione hanno sostenuto il progetto. Lo sviluppo è aperto a persone di tutto il mondo: non serve un permesso per studiare, creare fork, sperimentare, riscrivere o condividere la propria versione con la licenza MIT. I riscontri e i contributi in italiano e inglese sono benvenuti e partecipare è gratuito.
 
 ## Dove trovare aiuto
 

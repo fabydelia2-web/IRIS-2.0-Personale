@@ -1,5 +1,5 @@
-name: Feature / Proposta
-description: Suggest an improvement / Proponi un miglioramento
+name: Feature / Idea
+description: Share an idea or improvement / Condividi un’idea o un miglioramento
 labels:
 - enhancement
 body:
@@ -7,22 +7,25 @@ body:
   attributes:
     value: English or Italian. No secrets, profiles or raw logs. For vulnerabilities
       use SECURITY.md. / Italiano o inglese. Niente segreti, profili o log integrali.
-      Per vulnerabilità usa SECURITY.it.md.
+      Per vulnerabilità usa SECURITY.it.md. Issues are a place to exchange ideas and
+      find collaborators, not a required step before coding. / Le segnalazioni servono
+      a scambiare idee e trovare collaboratori, non sono un passaggio obbligatorio prima
+      di scrivere codice.
 - type: textarea
   id: field0
   attributes:
-    label: What task is difficult? / Quale attività è difficile?
+    label: What task or idea would you like to improve? / Quale attività o idea vorresti migliorare?
   validations:
-    required: true
+    required: false
 - type: textarea
   id: field1
   attributes:
-    label: Proposed behavior / Comportamento proposto
+    label: Your idea or proposed behavior / La tua idea o il comportamento proposto
   validations:
-    required: true
+    required: false
 - type: textarea
   id: field2
   attributes:
     label: Example and privacy impact / Esempio e impatto sulla privacy
   validations:
-    required: true
+    required: false

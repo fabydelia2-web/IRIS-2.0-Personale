@@ -10,6 +10,10 @@ No verified installer or binary is published for 3.1.1. Build from source with [
 
 The project is distributed under the [MIT License](../LICENSE); derived parts preserve the upstream MIT notice of IRIS AI v1.2.3 in [LICENSE-IRIS.txt](../LICENSE-IRIS.txt). Third-party notices are in [NOTICE.txt](../NOTICE.txt) and [docs/LICENSES.md](LICENSES.md).
 
+### Can I fork IRIS or publish my own version?
+
+Yes. The [MIT License](../LICENSE) lets you study, modify, fork, rewrite and distribute the project, including custom or experimental versions, as long as copyright and license notices are preserved. You do not need permission from the maintainer to start. Pull requests to the official repository are reviewed before merging; see [Contributing](../CONTRIBUTING.md).
+
 ### Can I use English?
 
 The interface is Italian. Reply languages depend on your model. Speech depends on installed language resources. Documentation and issue reports are welcome in English and Italian.

@@ -7,7 +7,17 @@ qa/
 *.log
 *.tmp
 .env
+.env.*
 __pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite*
+*.pem
+*.pfx
+*.key
+.venv/
+venv/
 
 # Archivi e bundle preesistenti, mantenuti fuori dal controllo versione
 backup/

@@ -2,7 +2,7 @@
 
 [English](ROADMAP.md)
 
-Priorità proposte senza date vincolanti. Per ogni voce indica un controllo riproducibile.
+Priorità proposte senza date vincolanti. Per ogni voce indica un controllo riproducibile. Questo piano è un punto di partenza condiviso, non un confine: nuove direzioni, fork ed esperimenti sono benvenuti e chiunque può proporre o realizzare qualcosa che non è elencato qui.
 
 1. **Prima revisione pubblica dei sorgenti.** Conferma attribuzione del copyright e diritti di ridistribuzione, tieni fuori dall’albero pubblico registri tecnici sensibili e profili e supera la CI Windows sul commit `main` pubblico esatto.
 

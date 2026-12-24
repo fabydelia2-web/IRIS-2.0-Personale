@@ -38,7 +38,7 @@ Follow the [Windows source guide](INSTALL.md). Build in a new folder with `IRIS_
 
 ## Known limitations
 
-- Interface in Italian; one maintainer; no installer, auto-updater or code-signing certificate. Existing local packages are unsigned and stale.
+- Interface in Italian; currently maintained by one person, with development open to community contributions; no installer, auto-updater or code-signing certificate. Existing local packages are unsigned and stale.
 - Optional voice/OCR/model resources are not bundled; missing resources block those features with explicit errors.
 - Desktop verification is partial: window detection and text verification are app-dependent (Notepad is verified); UWP/launcher detection and multi-monitor scaling need further physical tests.
 - Plugins, MCP servers and self-development are not an OS sandbox; use trusted components and review diffs/logs.

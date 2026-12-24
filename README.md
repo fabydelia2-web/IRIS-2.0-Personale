@@ -28,7 +28,7 @@ You can also organize tasks in **Agenda**, try speech with compatible voice reso
 
 One person wanted to build an ambitious personal assistant. The starting point was [IRIS AI v1.2.3](https://github.com/FlowShift-in/IRIS-AI/tree/v1.2.3), credited in [NOTICE.txt](NOTICE.txt). With free AI tools as support for programming, development and analysis, the author tried ideas, learned from mistakes and refined this edition one step at a time.
 
-There is no company or team behind IRIS: curiosity and persistence sustained the project. The next step is to open development to people around the world. Feedback and contributions in English or Italian are welcome, and participation is free.
+There is no company or team behind IRIS: curiosity and persistence sustained the project. Development is open to people around the world: you do not need permission to study, fork, experiment, rewrite or share your own version under the MIT license. Feedback and contributions in English or Italian are welcome, and participation is free.
 
 ## Find your way
 

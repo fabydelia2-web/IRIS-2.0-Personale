@@ -5,9 +5,11 @@ labels:
 body:
 - type: markdown
   attributes:
-    value: English or Italian. No secrets, profiles or raw logs. For vulnerabilities
-      use SECURITY.md. / Italiano o inglese. Niente segreti, profili o log integrali.
-      Per vulnerabilità usa SECURITY.it.md.
+    value: Thanks for helping improve IRIS. English or Italian. No secrets, profiles
+      or raw logs. For vulnerabilities use SECURITY.md. / Grazie per aiutare a migliorare
+      IRIS. Italiano o inglese. Niente segreti, profili o log integrali. Per vulnerabilità
+      usa SECURITY.it.md. If you have already fixed the problem, a pull request is welcome
+      too. / Se hai già risolto il problema, è benvenuta anche una pull request.
 - type: textarea
   id: field0
   attributes:

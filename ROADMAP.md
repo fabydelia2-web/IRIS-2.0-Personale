@@ -2,7 +2,7 @@
 
 [Italiano](ROADMAP.it.md)
 
-Proposed priorities, without committed dates. Track each item with a reproducible acceptance check.
+Proposed priorities, without committed dates. Track each item with a reproducible acceptance check. This roadmap is a shared starting point, not a boundary: new directions, forks and experiments are welcome, and anyone can propose or build something that is not listed here.
 
 1. **First public source revision.** Confirm the copyright credit and redistribution rights, keep sensitive engineering records and profiles out of the public tree, and pass Windows CI on the exact public `main` commit.
 

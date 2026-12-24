@@ -10,6 +10,10 @@ Non sono pubblicati installer o binari verificati per la 3.1.1. Compila dai sorg
 
 Il progetto è distribuito con [licenza MIT](../LICENSE); le parti derivate conservano l’avviso MIT originale di IRIS AI v1.2.3 in [LICENSE-IRIS.txt](../LICENSE-IRIS.txt). Gli avvisi di terzi sono in [NOTICE.txt](../NOTICE.txt) e [docs/LICENSES.it.md](LICENSES.it.md).
 
+### Posso creare un fork di IRIS o pubblicare la mia versione?
+
+Sì. La [licenza MIT](../LICENSE) ti consente di studiare, modificare, creare fork, riscrivere e distribuire il progetto, comprese versioni personalizzate o sperimentali, purché conservi gli avvisi di copyright e licenza. Non serve il permesso del manutentore per iniziare. Le pull request per il repository ufficiale vengono riviste prima dell’integrazione; vedi [Come contribuire](../CONTRIBUTING.it.md).
+
 ### Posso usare l’inglese?
 
 L’interfaccia è italiana. La lingua delle risposte dipende dal modello. Per la voce contano le risorse linguistiche installate. Documentazione e segnalazioni sono benvenute in inglese e italiano.

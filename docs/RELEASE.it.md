@@ -38,7 +38,7 @@ Segui la [guida Windows dai sorgenti](INSTALL.it.md). Compila in una cartella nu
 
 ## Limiti noti
 
-- Interfaccia italiana; un solo manutentore; nessun installer, aggiornamento automatico o certificato di firma del codice. Pacchetti locali esistenti non sono firmati e sono obsoleti.
+- Interfaccia italiana; al momento il progetto è mantenuto da una persona, con lo sviluppo aperto ai contributi della community; nessun installer, aggiornamento automatico o certificato di firma del codice. Pacchetti locali esistenti non sono firmati e sono obsoleti.
 - Risorse opzionali voce/OCR/modello non incluse; se mancano, le funzioni falliscono con errori espliciti.
 - Verifica desktop parziale: rilevamento finestre e controllo testo dipendono dall’app (Blocco note è verificato); rilevamento UWP/launcher e ridimensionamento multi-monitor richiedono altre prove fisiche.
 - Plugin, server MCP e auto-sviluppo non sono sandbox del sistema operativo; usa componenti fidati e controlla diff/log.
