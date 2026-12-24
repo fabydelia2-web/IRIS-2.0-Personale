@@ -13,7 +13,8 @@ At the preparation of this snapshot:
 - no public security advisory or CVE has been assigned or registered in this repository for IRIS 2.0 Personale 3.1.1;
 - GitHub private vulnerability reporting is enabled at https://github.com/fabydelia2-web/IRIS-2.0-Personale/security/advisories/new;
 - `npm audit --audit-level=moderate` on the locked dependency tree reported **0 known vulnerabilities**;
-- this absence is not proof that the code or future dependency versions contain no vulnerabilities.
+- the Python CI/test dependency `pillow==13.0.0` has one open advisory with no patched version, `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940` (medium): a division or modulo by `-1` through `ImageMath` on a crafted mode-`I` TIFF can raise a hardware exception. IRIS uses only `Image`, `ImageDraw`, `ImageFont` and `ImageGrab` and does not call `ImageMath`, so that path is not exercised by the current code; update the pin when a patched Pillow release is available;
+- this absence of other findings is not proof that the code or future dependency versions contain no vulnerabilities.
 
 Confirmed advisories, fixes and affected versions will be published through GitHub Security Advisories, release notes and `CHANGELOG.md`. Older lines have no guaranteed maintenance window.
 
