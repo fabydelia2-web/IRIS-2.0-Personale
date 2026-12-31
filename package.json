@@ -15,7 +15,7 @@
     "manifest": "node scripts/release-manifest.cjs"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/manrope": "6.0.0",
     "@fontsource/ibm-plex-mono": "5.3.2",
     "@react-three/fiber": "9.8.2",
     "electron": "45.8.2",
